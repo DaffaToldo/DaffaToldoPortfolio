@@ -1,0 +1,43 @@
+{
+  "links": [],
+  "gallery": [
+    {
+      "image": "/uploads/splitter/overview.webp",
+      "caption": "Project overview"
+    },
+    {
+      "image": "/uploads/splitter/style-guide.webp",
+      "caption": "Style guide"
+    },
+    {
+      "image": "/uploads/splitter/screens.webp",
+      "caption": "Key screens"
+    },
+    {
+      "image": "/uploads/splitter/in-hand.webp",
+      "caption": "In use"
+    },
+    {
+      "image": "/uploads/splitter/banner.webp",
+      "caption": "Easy scan, share and split"
+    }
+  ],
+  "tools": [
+    "Figma"
+  ],
+  "highlights": [
+    "Receipt scanning",
+    "Group expense & balance tracking"
+  ],
+  "title": "Splitter: scan, share and split the bill",
+  "category": "product",
+  "client": "Splitter",
+  "status": "Concept",
+  "year": "2024",
+  "role": "UI Designer",
+  "type": "Mobile App · Personal Finance",
+  "order": 4,
+  "cover": "/uploads/splitter/cover.webp",
+  "summary": "A bill-splitting app that scans receipts and splits shared expenses without anyone doing the math.",
+  "body": "## The concept\nSplitter is a mobile app concept that makes sharing expenses easier through an organized bill-splitting flow. Users scan receipts, share expenses with friends, and split bills without calculating individual shares by hand. Group expenses, shared payments, and outstanding balances stay in one place.\n\n## Key features\n- Receipt scanning and item recognition\n- Bill splitting across group members\n- Group expense and balance tracking\n- Payment status and transaction history\n- Personal expense breakdown\n\n## Scope of work\nUI design and visual interface system."
+}

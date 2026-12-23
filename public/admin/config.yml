@@ -1,0 +1,190 @@
+# Sveltia CMS configuration. Every save commits to GitHub and triggers a Vercel redeploy.
+backend:
+  name: github
+  repo: DaffaToldo/DaffaToldoPortfolio
+  branch: main
+  commit_messages:
+    create: "content: create {{collection}} ({{slug}})"
+    update: "content: update {{collection}} ({{slug}})"
+    delete: "content: delete {{collection}} ({{slug}})"
+    uploadMedia: "content: upload ({{path}})"
+    deleteMedia: "content: delete ({{path}})"
+
+site_url: https://daffatoldo.vercel.app
+display_url: https://daffatoldo.vercel.app
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Work shown in the Product, Brand Identity and QA tabs. Each project gets its own detail page.
+    folder: content/projects
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{category}} · {{title}}"
+    sortable_fields: [order, title, year]
+    view_groups:
+      - label: Category
+        field: category
+    fields:
+      - { name: title, label: Title, widget: string, hint: "Card heading, e.g. Digital logistics ecosystem for 500K+ users." }
+      - name: category
+        label: Tab
+        widget: select
+        options:
+          - { label: Product, value: product }
+          - { label: Brand Identity, value: brand }
+          - { label: QA, value: qa }
+      - { name: client, label: Client / Project name, widget: string }
+      - { name: status, label: Status, widget: string, required: false, hint: "e.g. Shipped, Concept, Automation" }
+      - { name: year, label: Year, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: type, label: Type, widget: string, required: false, hint: "e.g. Mobile App · Fintech" }
+      - { name: order, label: Order in tab, widget: number, value_type: int, default: 99 }
+      - { name: cover, label: Cover image, widget: image, hint: "4:3 ratio works best." }
+      - { name: summary, label: Summary, widget: text }
+      - { name: highlights, label: Highlights, widget: list, required: false, field: { name: item, label: Highlight, widget: string } }
+      - { name: tools, label: Tools, widget: list, required: false, field: { name: item, label: Tool, widget: string } }
+      - name: links
+        label: Links
+        label_singular: Link
+        widget: list
+        required: false
+        hint: GitHub, Figma, Dribbble, Behance, or live URLs shown on the detail page.
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: url, label: URL, widget: string }
+      - name: gallery
+        label: Gallery
+        label_singular: Image
+        widget: list
+        required: false
+        fields:
+          - { name: image, label: Image, widget: image }
+          - { name: caption, label: Caption, widget: string, required: false }
+      - { name: body, label: Detail page content, widget: markdown, required: false }
+
+  - name: explorations
+    label: UI Explorations
+    label_singular: Exploration
+    description: Grid of UI shots under the Product tab.
+    folder: content/explorations
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: image, label: Image, widget: image }
+      - { name: link, label: Link, widget: string, required: false, hint: Dribbble or Behance URL }
+      - { name: order, label: Order, widget: number, value_type: int, default: 99 }
+
+  - name: references
+    label: References
+    label_singular: Reference
+    description: Quotes from coworkers and leads. The section stays hidden until at least one entry exists.
+    folder: content/references
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    sortable_fields: [order, name]
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: company, label: Company, widget: string }
+      - { name: quote, label: Quote, widget: text }
+      - { name: photo, label: Photo, widget: image, required: false }
+      - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 99 }
+
+  - name: experience
+    label: Experience
+    label_singular: Experience
+    folder: content/experience
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: company
+    summary: "{{company}} · {{role}}"
+    sortable_fields: [order, company]
+    fields:
+      - { name: company, label: Company, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: start, label: Start, widget: string, hint: "e.g. Apr 2022" }
+      - { name: end, label: End, widget: string, hint: "e.g. Feb 2026 or Present" }
+      - { name: logo, label: Logo, widget: image, required: false }
+      - { name: bullets, label: Highlights, widget: list, field: { name: item, label: Highlight, widget: text } }
+      - { name: order, label: Order (1 = top), widget: number, value_type: int, default: 99 }
+
+  - name: settings
+    label: Site Settings
+    files:
+      - name: site
+        label: General, Hero, About & Footer
+        file: content/settings/site.json
+        format: json
+        fields:
+          - { name: name, label: Short name, widget: string }
+          - { name: fullName, label: Full name, widget: string }
+          - { name: preloaderGreeting, label: Preloader greeting, widget: string }
+          - { name: greeting, label: Hero greeting, widget: string }
+          - { name: headline, label: Hero headline, widget: text }
+          - { name: subtitle, label: Hero subtitle, widget: text }
+          - { name: availability, label: Availability label, widget: string }
+          - { name: showAvailability, label: Show availability label, widget: boolean, default: true }
+          - { name: email, label: Email, widget: string }
+          - { name: location, label: Location, widget: string }
+          - name: socials
+            label: Social links
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: resumes
+            label: Resumes (Resume popup)
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: description, label: Description, widget: string, required: false }
+              - { name: file, label: PDF file, widget: file }
+          - { name: aboutPhoto, label: About photo, widget: image }
+          - { name: aboutStory, label: About story, widget: markdown }
+          - { name: footerEyebrow, label: Footer eyebrow, widget: string }
+          - { name: footerHeading, label: Footer heading, widget: string }
+          - { name: footerNote, label: Footer note, widget: string }
+          - { name: seoTitle, label: SEO title, widget: string }
+          - { name: seoDescription, label: SEO description, widget: text }
+      - name: skills
+        label: Skills
+        file: content/settings/skills.json
+        format: json
+        fields:
+          - name: groups
+            label: Skill groups
+            widget: list
+            fields:
+              - { name: name, label: Group name, widget: string }
+              - { name: items, label: Skills, widget: list, field: { name: item, label: Skill, widget: string } }
+      - name: tools
+        label: Tools
+        file: content/settings/tools.json
+        format: json
+        fields:
+          - name: tools
+            label: Tools
+            label_singular: Tool
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: icon, label: Icon (SVG or PNG, square), widget: image }

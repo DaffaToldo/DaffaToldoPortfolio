@@ -1,0 +1,47 @@
+{
+  "links": [],
+  "gallery": [
+    {
+      "image": "/uploads/medico/logomark.webp",
+      "caption": "Logomark"
+    },
+    {
+      "image": "/uploads/medico/logo-grid.webp",
+      "caption": "Logo construction"
+    },
+    {
+      "image": "/uploads/medico/philosophy.webp",
+      "caption": "Logo philosophy"
+    },
+    {
+      "image": "/uploads/medico/scale.webp",
+      "caption": "Minimum sizes"
+    },
+    {
+      "image": "/uploads/medico/about.webp",
+      "caption": "Brand story"
+    },
+    {
+      "image": "/uploads/medico/dark.webp",
+      "caption": "Logo on dark"
+    }
+  ],
+  "tools": [
+    "Adobe Illustrator",
+    "Adobe Photoshop",
+    "Figma",
+    "Notion"
+  ],
+  "highlights": [],
+  "title": "Medico brand identity",
+  "category": "brand",
+  "client": "Medico",
+  "status": "Brand Identity",
+  "year": "2026",
+  "role": "Brand Identity Designer",
+  "type": "Logo · Type · Color · Guidelines",
+  "order": 2,
+  "cover": "/uploads/medico/cover.webp",
+  "summary": "A healthcare identity built to communicate trust, professionalism and clarity.",
+  "body": "## The brief\nMedico needed a cohesive healthcare identity that reflects clinical credibility, approachability, and visual clarity.\n\nThe identity pairs a geometric asterisk-cross logomark with clean typography, a calm medical teal palette, and minimum-size rules so the mark stays legible across print stationery, signage, and digital screens.\n\n## Deliverables\nBrand identity system, logomark construction, typography selection, color palette, and brand guidelines."
+}

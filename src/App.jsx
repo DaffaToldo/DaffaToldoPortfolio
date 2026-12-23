@@ -1,0 +1,119 @@
+import { Component, useCallback, useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import ClickParticles from './components/ClickParticles';
+import Footer from './components/Footer';
+import Nav from './components/Nav';
+import Preloader from './components/Preloader';
+import ResumeModal from './components/ResumeModal';
+import { site } from './lib/content';
+import Home from './pages/Home';
+import NotFound from './pages/NotFound';
+import ProjectDetail from './pages/ProjectDetail';
+
+class RouteErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="container detail-page">
+          <div className="panel state-box" role="alert">
+            <h1 className="detail-title">Could not load this view</h1>
+            <p className="state-desc">
+              Something failed while rendering this page. Reload the browser or return to the homepage.
+            </p>
+            <Link
+              to="/"
+              className="btn-primary"
+              onClick={() => this.setState({ hasError: false })}
+            >
+              Return home
+            </Link>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+export default function App() {
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [introReady, setIntroReady] = useState(false);
+  const resumeTriggerRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    const lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+    });
+
+    let rafId = 0;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
+    };
+    rafId = window.requestAnimationFrame(raf);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
+  const handleOpenResume = useCallback(() => setResumeOpen(true), []);
+  const handleCloseResume = useCallback(() => setResumeOpen(false), []);
+  const handleIntroDone = useCallback(() => setIntroReady(true), []);
+
+  return (
+    <BrowserRouter>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      <Preloader
+        greeting={site.preloaderGreeting || "Hi, I'm Daffa."}
+        onDone={handleIntroDone}
+      />
+
+      <ClickParticles />
+
+      <Nav
+        onOpenResume={handleOpenResume}
+        resumeOpen={resumeOpen}
+        resumeTriggerRef={resumeTriggerRef}
+      />
+
+      <main id="main-content" tabIndex={-1}>
+        <RouteErrorBoundary>
+          <Routes>
+            <Route path="/" element={<Home introReady={introReady} />} />
+            <Route path="/work/:slug" element={<ProjectDetail />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </RouteErrorBoundary>
+      </main>
+
+      <Footer site={site} onOpenResume={handleOpenResume} />
+
+      <ResumeModal
+        open={resumeOpen}
+        onClose={handleCloseResume}
+        resumes={site.resumes}
+        triggerRef={resumeTriggerRef}
+      />
+    </BrowserRouter>
+  );
+}

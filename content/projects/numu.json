@@ -1,0 +1,47 @@
+{
+  "links": [],
+  "gallery": [
+    {
+      "image": "/uploads/numu/logo-scene.webp",
+      "caption": "Logo in context"
+    },
+    {
+      "image": "/uploads/numu/billboard.webp",
+      "caption": "Out of home"
+    },
+    {
+      "image": "/uploads/numu/posters.webp",
+      "caption": "Campaign posters"
+    },
+    {
+      "image": "/uploads/numu/app.webp",
+      "caption": "Digital application"
+    },
+    {
+      "image": "/uploads/numu/stationery.webp",
+      "caption": "Stationery"
+    },
+    {
+      "image": "/uploads/numu/guideline.webp",
+      "caption": "Brand guideline"
+    }
+  ],
+  "tools": [
+    "Adobe Illustrator",
+    "Adobe Photoshop",
+    "Figma",
+    "Notion"
+  ],
+  "highlights": [],
+  "title": "NUMU brand identity",
+  "category": "brand",
+  "client": "NUMU",
+  "status": "Brand Identity",
+  "year": "2026",
+  "role": "Brand Identity Designer",
+  "type": "Logo · Type · Color · Guidelines",
+  "order": 1,
+  "cover": "/uploads/numu/cover.webp",
+  "summary": "A cohesive visual language, from logo to typography, color system and supporting graphics, that holds up across every touchpoint.",
+  "body": "## The brief\nNUMU needed a cohesive visual language that communicates the brand's character, values, and positioning across digital and physical surfaces.\n\nThe work translated the brand concept into a recognizable system, starting from logo geometry and extending to typography, color palette, and supporting graphic elements built to hold up from mobile icons to outdoor signage.\n\n## Deliverables\nBrand identity system, logo design, visual direction, typography selection, color palette, and brand guidelines."
+}

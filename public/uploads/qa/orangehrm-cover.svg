@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7F5F0"/>
+      <stop offset="1" stop-color="#EEE9DF"/>
+    </linearGradient>
+    <filter id="sh" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#161616" flood-opacity=".08"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <g filter="url(#sh)">
+    <rect x="180" y="150" width="1240" height="900" rx="18" fill="#FFFFFF" stroke="#E2DFD7" stroke-width="2"/>
+  </g>
+  <text x="248" y="232" fill="#595959" font-size="21">QA AUTOMATION SPEC · ORANGEHRM DEMO</text>
+  <text x="1352" y="232" fill="#1F6E45" font-size="21" text-anchor="end">24 CASES · 3 SPECS</text>
+  <line x1="248" y1="264" x2="1352" y2="264" stroke="#E6E4DF" stroke-width="2"/>
+  <g font-size="24" fill="#161616">
+    <text x="248" y="322" fill="#595959" font-size="20">LoginTestCase.cy.js (8)</text>
+    <text x="248" y="368"><tspan fill="#1F6E45" font-weight="700">PASS</tspan>  TC-LGN-001  Valid username and password</text>
+    <text x="248" y="410"><tspan fill="#1F6E45" font-weight="700">PASS</tspan>  TC-LGN-002  Wrong password + reset password flow</text>
+    <text x="248" y="452"><tspan fill="#1F6E45" font-weight="700">PASS</tspan>  TC-LGN-008  Session check after logout and browser back</text>
+
+    <text x="248" y="524" fill="#595959" font-size="20">RecruitmentTestCase.cy.js (8)</text>
+    <text x="248" y="570"><tspan fill="#1F6E45" font-weight="700">PASS</tspan>  TC-RCRT-002 Add candidate with valid resume PDF</text>
+    <text x="248" y="612"><tspan fill="#1F6E45" font-weight="700">PASS</tspan>  TC-RCRT-004 Reject malformed email format</text>
+    <text x="248" y="654"><tspan fill="#1F6E45" font-weight="700">PASS</tspan>  TC-RCRT-007 Shortlist candidate via cy.intercept PUT</text>
+
+    <text x="248" y="726" fill="#595959" font-size="20">DiretoryTestCase.cy.js (8)</text>
+    <text x="248" y="772"><tspan fill="#1F6E45" font-weight="700">PASS</tspan>  TC-DIR-003  Autocomplete search by employee name</text>
+    <text x="248" y="814"><tspan fill="#1F6E45" font-weight="700">PASS</tspan>  TC-DIR-007  Combined name, job title, and location filter</text>
+  </g>
+  <line x1="248" y1="882" x2="1352" y2="882" stroke="#E6E4DF" stroke-width="2"/>
+  <g font-size="22">
+    <text x="248" y="948" fill="#595959">Architecture</text>
+    <text x="248" y="984" fill="#161616" font-weight="600">Page Object Model</text>
+    <text x="680" y="948" fill="#595959">Framework</text>
+    <text x="680" y="984" fill="#161616" font-weight="600">Cypress E2E</text>
+    <text x="1060" y="948" fill="#595959">Bootcamp Score</text>
+    <text x="1060" y="984" fill="#161616" font-weight="600">87 / 100</text>
+  </g>
+</svg>

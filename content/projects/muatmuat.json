@@ -1,0 +1,31 @@
+{
+  "links": [],
+  "gallery": [
+    {
+      "image": "/uploads/muatmuat/apps.webp",
+      "caption": "muatmuat Seller, Transporter and Shipper apps"
+    }
+  ],
+  "tools": [
+    "Figma",
+    "FigJam",
+    "Notion",
+    "ClickUp"
+  ],
+  "highlights": [
+    "500K+ downloads on Google Play",
+    "Design system used across all products",
+    "Usability testing on core flows"
+  ],
+  "title": "Digital logistics ecosystem for 500K+ users",
+  "category": "product",
+  "client": "muatmuat",
+  "status": "Shipped",
+  "year": "2022 – 2026",
+  "role": "UI/UX Designer",
+  "type": "Mobile & Web · B2B Logistics",
+  "order": 1,
+  "cover": "/uploads/muatmuat/cover.webp",
+  "summary": "Product design across a B2B logistics platform: transport marketplace, fleet management, logistics services, spare parts and vehicle maintenance.",
+  "body": "## Context\nMuatmuat is an integrated digital logistics ecosystem that connects transportation and logistics services in one platform. At PT AZ Logistik Dot Com, I worked on the product design of multiple services: transportation marketplaces, fleet management, logistics services, spare parts, and vehicle maintenance.\n\n## What I worked on\n- Designed interfaces and user flows across mobile apps and web platforms\n- Built and maintained a Figma design system used across all products, reducing UI inconsistency and cutting developer handoff time during a platform scale-up\n- Ran usability testing to find friction points and improve core flows\n- Translated dense logistics workflows into clear step-by-step screens\n- Worked with product managers, business analysts, and stakeholders to align user needs with business goals\n\n## Scope of work\nUI/UX design, design system development, wireframing and prototyping, cross-platform design, and developer handoff."
+}

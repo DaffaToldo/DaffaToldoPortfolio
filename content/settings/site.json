@@ -1,0 +1,45 @@
+{
+  "name": "Daffa Toldo",
+  "fullName": "Muhammad Daffa Toldo Dharmawan",
+  "preloaderGreeting": "Hi, I'm Daffa.",
+  "greeting": "Hey, I'm Daffa Toldo",
+  "headline": "I care how it looks, how it feels, and whether it actually works.",
+  "subtitle": "Product and brand designer with 4+ years in B2B logistics and digital products, now adding QA to the toolkit. Based in Jakarta.",
+  "availability": "Open to full-time roles and projects",
+  "showAvailability": true,
+  "email": "muhhammaddaffa29@gmail.com",
+  "location": "Jakarta, Indonesia",
+  "socials": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/daffatoldo/"
+    },
+    {
+      "label": "Dribbble",
+      "url": "https://dribbble.com/DaffaToldo"
+    },
+    {
+      "label": "Behance",
+      "url": "https://www.behance.net/daffatoldo"
+    }
+  ],
+  "resumes": [
+    {
+      "label": "Product Designer",
+      "description": "UI/UX, product and brand identity work",
+      "file": "/uploads/resume/daffa-toldo-product-designer.pdf"
+    },
+    {
+      "label": "QA Engineer",
+      "description": "Manual testing, Cypress and Postman",
+      "file": "/uploads/resume/daffa-toldo-qa.pdf"
+    }
+  ],
+  "aboutPhoto": "/uploads/profile/avatar-default.svg",
+  "aboutStory": "I started in 2019 as a graphic design intern at GIT Solution, making visual assets for whatever the business needed.\n\nFrom there I moved into interfaces: building WordPress sites at CMLabs, then designing a learning management system for a boarding school at Danaprospera. In 2022 I joined muatmuat, where I spent almost four years as a UI/UX designer on a B2B logistics ecosystem with 500K+ downloads, building the design system, running usability tests, and turning dense operational workflows into screens people can follow. On the side, I design UI explorations and brand identities with Sogee.\n\nAlong the way I started testing what I designed. A stint as QC support at muatmuat, followed by the Sanbercode QA bootcamp, got me writing test cases, Cypress automation, and Postman API tests. Right now I am growing that QA side and using AI tools to speed up exploration without lowering the bar.",
+  "footerHeading": "Let's talk about a role or a project.",
+  "footerEyebrow": "Hiring a designer or QA?",
+  "footerNote": "Designed at midnight, fixed at 3AM, shipped anyway",
+  "seoTitle": "Daffa Toldo · Product Designer, Brand Identity & QA",
+  "seoDescription": "Portfolio of Muhammad Daffa Toldo Dharmawan, a Jakarta-based product designer and brand identity designer who also does QA."
+}

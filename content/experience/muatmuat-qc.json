@@ -1,0 +1,13 @@
+{
+  "company": "muatmuat",
+  "role": "Quality Control Support",
+  "location": "Surabaya",
+  "start": "Jun 2023",
+  "end": "Nov 2023",
+  "order": 3,
+  "bullets": [
+    "Executed ~50 test cases per module across 20+ marketplace sub-categories",
+    "Reported 100+ bugs, tracked and documented in spreadsheets",
+    "Retested fixes to verify resolutions before closing issues"
+  ]
+}

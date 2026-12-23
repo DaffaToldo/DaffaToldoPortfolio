@@ -1,0 +1,15 @@
+{
+  "company": "muatmuat",
+  "role": "UI/UX Designer",
+  "location": "Surabaya",
+  "start": "Apr 2022",
+  "end": "Feb 2026",
+  "order": 2,
+  "bullets": [
+    "Contributed to a B2B logistics ecosystem platform that passed 500,000+ downloads on Google Play",
+    "Built and maintained a Figma design system used across all products, cutting developer handoff time during a platform scale-up",
+    "Ran usability testing to identify issues and improve the experience",
+    "Translated complex logistics workflows into intuitive flows and interfaces",
+    "Collaborated with product managers, business analysts and stakeholders"
+  ]
+}

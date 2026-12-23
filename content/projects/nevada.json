@@ -1,0 +1,27 @@
+{
+  "links": [],
+  "gallery": [
+    {
+      "image": "/uploads/nevada/screens.webp",
+      "caption": "Key screens"
+    }
+  ],
+  "tools": [
+    "Figma"
+  ],
+  "highlights": [
+    "Real-time price tracking",
+    "Portfolio & asset allocation overview"
+  ],
+  "title": "Nevada, a stock trading app",
+  "category": "product",
+  "client": "Nevada",
+  "status": "Concept",
+  "year": "2022",
+  "role": "Product Designer",
+  "type": "Mobile App · Fintech",
+  "order": 2,
+  "cover": "/uploads/nevada/cover.webp",
+  "summary": "A trading app to explore the market, buy and sell stocks, and keep track of portfolio performance in one place.",
+  "body": "## The product\nNevada is a stock trading platform that helps users manage their investments, explore market opportunities, and make informed decisions in a single app. Users can buy and sell stocks, monitor real-time price movements, and manage their portfolio.\n\nThe goal was a clear trading experience with an interface that makes market information and portfolio management easier to navigate.\n\n## Key features\n- Stock market exploration\n- Buy and sell stocks\n- Real-time stock price tracking\n- Investment portfolio management\n- Portfolio performance monitoring\n- Asset allocation overview\n\n## Scope of work\nProduct design, user flows, wireframing, prototyping, and visual interface design."
+}

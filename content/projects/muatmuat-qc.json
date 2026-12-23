@@ -1,0 +1,24 @@
+{
+  "links": [],
+  "gallery": [],
+  "tools": [
+    "Google Sheets",
+    "Figma"
+  ],
+  "highlights": [
+    "~50 test cases per module",
+    "100+ bugs reported",
+    "Retested every fix before closing"
+  ],
+  "title": "Manual QC for a 500K+ download marketplace app",
+  "category": "qa",
+  "client": "muatmuat",
+  "status": "Shipped",
+  "year": "2023",
+  "role": "Quality Control Support",
+  "type": "Functional & E2E Testing",
+  "order": 2,
+  "cover": "/uploads/qa/muatmuat-qc-cover.svg",
+  "summary": "Functional and end-to-end testing of registration, package purchasing and ad posting across 20+ marketplace sub-categories.",
+  "body": "## Context\nFrom June to November 2023, alongside my product design role, I supported quality control on muatmuat's marketplace product, a B2B logistics Android app with 500,000+ downloads.\n\n## Testing scope\n- Executed around 50 test cases per module across 20+ marketplace subcategories\n- Tested account registration, package purchasing, and ad posting flows end to end\n- Logged and tracked 100+ bug reports in shared spreadsheets with reproduction steps\n- Retested every fix to verify resolution before closing issues\n\n## Design-informed testing\nWorking on the product from the design side made it easier to catch UX regressions and requirement gaps early, alongside functional defects."
+}

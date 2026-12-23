@@ -1,0 +1,43 @@
+{
+  "groups": [
+    {
+      "name": "Product Design",
+      "items": [
+        "UI/UX Design",
+        "Wireframing",
+        "Prototyping",
+        "Design Systems",
+        "User Research",
+        "Usability Testing",
+        "Information Architecture",
+        "Interaction Design",
+        "Mobile App Design",
+        "Responsive Web",
+        "Dashboard Design"
+      ]
+    },
+    {
+      "name": "Brand Identity",
+      "items": [
+        "Logo Design",
+        "Visual Identity",
+        "Typography",
+        "Color Systems",
+        "Brand Guidelines"
+      ]
+    },
+    {
+      "name": "Quality Assurance",
+      "items": [
+        "Functional Testing",
+        "End-to-End Testing",
+        "API Testing",
+        "Web Automation",
+        "Test Case Design",
+        "Bug Reporting",
+        "Requirements Analysis",
+        "Basic SQL"
+      ]
+    }
+  ]
+}

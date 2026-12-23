@@ -1,0 +1,35 @@
+{
+  "links": [],
+  "gallery": [
+    {
+      "image": "/uploads/kin/screens.webp",
+      "caption": "Marketplace and listing screens"
+    },
+    {
+      "image": "/uploads/kin/detail-1.webp",
+      "caption": "Product discovery"
+    },
+    {
+      "image": "/uploads/kin/detail-2.webp",
+      "caption": "Collection & portfolio"
+    }
+  ],
+  "tools": [
+    "Figma"
+  ],
+  "highlights": [
+    "Buyer & seller roles in one app",
+    "Collection market-value tracking"
+  ],
+  "title": "KIN, a marketplace for guitar enthusiasts",
+  "category": "product",
+  "client": "KIN",
+  "status": "Concept",
+  "year": "2022",
+  "role": "Product Designer",
+  "type": "Mobile App · Marketplace",
+  "order": 3,
+  "cover": "/uploads/kin/cover.webp",
+  "summary": "Buy, sell and negotiate guitars, with a portfolio tracker that follows the market value of your collection.",
+  "body": "## The product\nKIN is an online marketplace for guitar enthusiasts, where musicians and collectors can buy, sell, and explore guitars. Users switch between buyer and seller roles, list their collections, browse instruments from other sellers, and negotiate directly with buyers.\n\nBeyond buying and selling, KIN includes a portfolio tracker that monitors the market value of a user's guitar collection and follows price movements over time.\n\n## Key features\n- Guitar marketplace and product discovery\n- Buyer and seller role management\n- Guitar listing and collection tracking\n- Direct buyer-seller messaging and price negotiation\n- Collection market-value tracking\n\n## Scope of work\nProduct design, user flows, wireframing, prototyping, and visual interface design."
+}

@@ -1,0 +1,29 @@
+{
+  "links": [
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/DaffaToldo/Quiz3-Sanbercode-QA-MuhammadDaffaToldo"
+    }
+  ],
+  "gallery": [],
+  "tools": [
+    "Cypress",
+    "JavaScript",
+    "GitHub"
+  ],
+  "highlights": [
+    "12 test cases",
+    "Positive, negative and edge cases"
+  ],
+  "title": "Login feature test suite",
+  "category": "qa",
+  "client": "Sanbercode · Quiz 3",
+  "status": "Automation",
+  "year": "2026",
+  "role": "QA Engineer",
+  "type": "Cypress · Web Automation",
+  "order": 3,
+  "cover": "/uploads/qa/login-suite-cover.svg",
+  "summary": "12 Cypress test cases that cover the OrangeHRM login feature, from valid sign-in to session handling.",
+  "body": "## Scope\nA focused 12-case Cypress suite verifying authentication behavior on the OrangeHRM login page, built during the Sanbercode QA bootcamp.\n\n## Scenarios tested\n- Valid credentials redirecting to `/dashboard/index`\n- Wrong password and unregistered username error states\n- Empty username, empty password, and both fields empty\n- Password input masking (`type=\"password\"`)\n- Leading and trailing whitespace in username input\n- Forgot password flow navigation\n- Keyboard form submission via the Enter key\n- Unauthenticated direct access to the dashboard URL\n- Session boundary after logging out and pressing browser Back"
+}

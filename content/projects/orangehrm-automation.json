@@ -1,0 +1,39 @@
+{
+  "links": [
+    {
+      "label": "GitHub repository",
+      "url": "https://github.com/DaffaToldo/TugasAkhir-Sanbercode-QA-MuhammadDaffaToldo"
+    },
+    {
+      "label": "Test case document",
+      "url": "https://docs.google.com/spreadsheets/d/1VIv9-UwOV6rJmfYjbsRtOi7VbVdde15I1AzErgMM3UU/edit?usp=sharing"
+    },
+    {
+      "label": "OrangeHRM demo",
+      "url": "https://opensource-demo.orangehrmlive.com/"
+    }
+  ],
+  "gallery": [],
+  "tools": [
+    "Cypress",
+    "JavaScript",
+    "GitHub",
+    "Google Sheets"
+  ],
+  "highlights": [
+    "24 test cases · 3 modules",
+    "Network assertions with cy.intercept",
+    "Bootcamp final score 87/100"
+  ],
+  "title": "End-to-end test automation for OrangeHRM",
+  "category": "qa",
+  "client": "Sanbercode · Final project",
+  "status": "Automation",
+  "year": "2026",
+  "role": "QA Engineer",
+  "type": "Cypress · Page Object Model",
+  "order": 1,
+  "cover": "/uploads/qa/orangehrm-cover.svg",
+  "summary": "24 automated test cases across Login, Recruitment and Directory, built with Cypress and the Page Object Model.",
+  "body": "## Context\nFinal project for the Sanbercode Quality Assurance Bootcamp (Batch 82): end-to-end Cypress automation of the OrangeHRM open-source demo platform. Final bootcamp score: 87/100.\n\n## Test matrix\n| Module | Cases | Scenarios covered |\n|---|---|---|\n| Login | 8 | Valid login, wrong password + reset page, unregistered user, empty fields, whitespace in username, direct URL access without login, session after logout + browser back |\n| Recruitment | 8 | Add candidate with valid resume PDF, missing required fields, malformed email, file-type upload validation, shortlist and reject candidates |\n| Directory | 8 | Employee detail view, search by name, job title, location, combined filters, and invalid filter combinations |\n\n## Test architecture\n- Wrote structured test cases in Google Sheets first, then automated each scenario in Cypress\n- Separated selectors and actions using the Page Object Model (`LoginPage`, `RecruitmentPage`, `DirectoryPage`)\n- Used `cy.intercept` to await and assert real `PUT` requests on candidate shortlist and reject transitions instead of arbitrary sleeps\n- Covered negative and boundary inputs alongside happy paths\n\n## Related bootcamp work\nBuilt API test collections and automated assertions in Postman, plus basic SQL queries for database validation."
+}
