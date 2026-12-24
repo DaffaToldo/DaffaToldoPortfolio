@@ -1,6 +1,13 @@
 {
-  "title": "HBS, fashion store mobile app",
+  "title": "HBS · Fashion Store",
   "image": "/uploads/explorations/hbs-fashion.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 7
+  "order": 6,
+  "subtitle": "Mobile App · Apparel E-commerce",
+  "images": [
+    {
+      "image": "/uploads/explorations/hbs-fashion.webp",
+      "caption": "HBS · Fashion Store"
+    }
+  ]
 }

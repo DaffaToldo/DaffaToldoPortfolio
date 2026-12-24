@@ -26,7 +26,7 @@ export default function ReferencesCarousel({ references = [] }) {
     const track = trackRef.current;
     if (!track || !track.children.length) return;
     const scrollLeft = track.scrollLeft;
-    const width = track.children[0].getBoundingClientRect().width + 16;
+    const width = track.children[0].getBoundingClientRect().width + 18;
     const idx = Math.round(scrollLeft / Math.max(width, 1));
     setActiveIdx(Math.max(0, Math.min(references.length - 1, idx)));
   };
@@ -38,7 +38,7 @@ export default function ReferencesCarousel({ references = [] }) {
     const rect = card.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg)`;
+    card.style.transform = `perspective(900px) rotateX(${(-py * 4.5).toFixed(2)}deg) rotateY(${(px * 5.5).toFixed(2)}deg)`;
   };
 
   const resetCardTilt = (event) => {
@@ -48,9 +48,7 @@ export default function ReferencesCarousel({ references = [] }) {
   return (
     <div>
       <div className="refs-head">
-        <h3 className="subblock-title" style={{ marginBottom: 0 }}>
-          From coworkers
-        </h3>
+        <h2 className="subblock-title">From co-workers</h2>
 
         {references.length > 1 ? (
           <div className="refs-controls">
@@ -63,9 +61,6 @@ export default function ReferencesCarousel({ references = [] }) {
             >
               <span aria-hidden="true">←</span>
             </button>
-            <span className="refs-counter" aria-live="polite">
-              {activeIdx + 1} / {references.length}
-            </span>
             <button
               type="button"
               className="icon-circle-btn"

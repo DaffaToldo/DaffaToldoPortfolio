@@ -95,15 +95,29 @@ export default function ResumeModal({ open, onClose, resumes = [], triggerRef })
             </p>
           </div>
         ) : (
-          <div className="resume-options">
+          <div className="resume-grid-2col">
             {resumes.map((item) => (
-              <div key={item.label} className="resume-row">
-                <div>
-                  <p className="resume-label">{item.label}</p>
-                  {item.description ? (
-                    <p className="resume-desc">{item.description}</p>
+              <div key={item.label} className="resume-card">
+                <div style={{ display: 'grid', gap: '0.85rem' }}>
+                  {item.image ? (
+                    <div className="resume-thumb">
+                      <img
+                        src={item.image}
+                        alt={`${item.label} preview`}
+                        width="640"
+                        height="440"
+                        loading="lazy"
+                      />
+                    </div>
                   ) : null}
+                  <div>
+                    <p className="resume-label">{item.label}</p>
+                    {item.description ? (
+                      <p className="resume-desc">{item.description}</p>
+                    ) : null}
+                  </div>
                 </div>
+
                 <div className="resume-actions">
                   <a
                     href={item.file}
@@ -111,7 +125,7 @@ export default function ResumeModal({ open, onClose, resumes = [], triggerRef })
                     rel="noopener noreferrer"
                     className="btn-primary"
                   >
-                    <span>Open PDF</span>
+                    <span>View Resume</span>
                     <span className="ext-arrow" aria-hidden="true">
                       ↗
                     </span>

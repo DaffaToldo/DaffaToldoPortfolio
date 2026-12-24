@@ -6,7 +6,7 @@ const SESSION_KEY = 'dt_intro_seen_v1';
 const BURST_SHAPES = [
   { kind: 'circle', color: '#1677FF', dx: -52, dy: -36 },
   { kind: 'square', color: '#E6A800', dx: 54, dy: -30 },
-  { kind: 'triangle', color: '#248252', dx: -46, dy: 40 },
+  { kind: 'triangle', color: '#22804F', dx: -46, dy: 40 },
   { kind: 'cross', color: '#E54D2E', dx: 50, dy: 38 },
 ];
 
@@ -41,7 +41,11 @@ function shouldSkipInitially() {
   }
 }
 
-export default function Preloader({ greeting = "Hi, I'm Daffa.", onDone }) {
+export default function Preloader({
+  greeting = "Hi, I'm Daffa.",
+  logo = '/uploads/brand/logo.svg',
+  onDone,
+}) {
   const [active, setActive] = useState(() => !shouldSkipInitially());
   const [exiting, setExiting] = useState(false);
   const markRef = useRef(null);
@@ -169,8 +173,8 @@ export default function Preloader({ greeting = "Hi, I'm Daffa.", onDone }) {
       aria-label="Loading introduction"
     >
       <svg className="preloader-spill" aria-hidden="true">
-        <path ref={(el) => { pathRefs.current[0] = el; }} fill="#EAE4D7" />
-        <path ref={(el) => { pathRefs.current[1] = el; }} fill="#F3F0E8" />
+        <path ref={(el) => { pathRefs.current[0] = el; }} fill="#E6E9EF" />
+        <path ref={(el) => { pathRefs.current[1] = el; }} fill="#F1F3F7" />
         <path ref={(el) => { pathRefs.current[2] = el; }} fill="#FFFFFF" />
       </svg>
 
@@ -203,7 +207,7 @@ export default function Preloader({ greeting = "Hi, I'm Daffa.", onDone }) {
             </svg>
           ))}
           <div ref={markRef} className="preloader-mark">
-            dt
+            <img src={logo} alt="" width="72" height="72" />
           </div>
         </div>
 
@@ -211,7 +215,7 @@ export default function Preloader({ greeting = "Hi, I'm Daffa.", onDone }) {
           text={greeting}
           autoPlayDelay={660}
           interactive={false}
-          settleColor="#161616"
+          settleColor="#030712"
           className="preloader-title"
         />
       </div>

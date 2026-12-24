@@ -1,41 +1,35 @@
-# Design System & Direction: Daffa Toldo Portfolio
+# Design System & Direction: Daffa Toldo Portfolio (Figma Sync)
 
-Reading this as: personal portfolio for hiring managers, design leads, and QA leads, in an ultra-minimal Swiss editorial single-column language with playful geometric motion moments, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
+Reading this as: personal portfolio for hiring managers, design leads, and QA leads, in an ultra-minimal Swiss editorial single-column language synced to Daffa's Figma design with playful geometric motion moments, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
 
 ## Dials
 
 - `Dial: ENERGY 2 / RHYTHM 3 / MOTION 2`
-- **ENERGY 2**: Calm monochrome single-column editorial frame (`#FFFFFF` canvas, `#161616` ink, warm cream `#F7F5F0` media wells) punctuated by a short, expressive multi-color geometric preloader and letter-bounce greeting inspired by Beau Kelsey.
-- **RHYTHM 3**: Every section changes composition to fit its material: typographic hero -> tabbed full-width case stack + multi-column exploration gallery -> split portrait/story + collapsible experience ledger + grouped skill tags + icon toolkit -> optional horizontal reference track -> warm-fade contact colophon.
-- **MOTION 2**: Once-per-session SVG organic spill preloader (skippable), replayable per-letter greeting dance, single-pass scroll reveals, spring tab indicator, and subtle click particles. All non-essential motion stops under `prefers-reduced-motion: reduce`, with zero endless loops.
-
-## Identity Motif & Focal Points
-
-- **Identity motif**: Four tiny geometric primitives ( cobalt circle `#1677FF`, amber square `#E6A800`, emerald triangle `#248252`, coral cross `#E54D2E` ) representing Daffa's craft across product, brand, and QA. They appear only in the preloader, greeting replay, and optional pointer click burst, leaving the resting canvas disciplined and monochrome.
-- **One deliberate accent**: Emerald `#248252` marks real availability in the hero and passing checks in QA test sheets (4.78:1 contrast on `#FFFFFF`).
-- **One focal point per screen**: Hero centers weight on the 40px statement; Work centers weight on the `4:3` case cover; Project Detail centers weight on the title + artifact stage; Footer centers weight on the direct `mailto:` conversation link.
+- **ENERGY 2**: Calm monochrome single-column editorial frame (`#FFFFFF` panels, `#DFE1E5` crisp borders, `#F7F8FA` soft inner surfaces, `#030712` deep slate-ink) paired with Daffa's halftone B&W portrait, 2-state brand badges, and the Beau Kelsey geometric preloader.
+- **RHYTHM 3**: Distinct multi-page and multi-section rhythm:
+  - `/`: Hero statement -> Tabbed Selected Work (`Product`, `Brand Identity`, `Quality Assurance`) + 3-column UI Explorations with multi-slide modal carousel -> Contact CTA panel & minimal colophon.
+  - `/about`: Full-width halftone portrait + narrative -> 2-state logo Work Experience accordion -> Education & Bootcamp ledger -> Grouped Skills & Discipline-grouped Tool icons -> Italic-serif Coworker References carousel.
+  - `/contact`: Direct channels + live Jakarta (WIB) availability panel -> Interactive validated inquiry composer with mailto + clipboard fallback.
+- **MOTION 2**: Preserves the approved choreography: once-per-session SVG blob preloader, replayable per-letter greeting bounce, single-pass viewport scroll reveals, spring tab pill, cursor spotlight, 3D reference card tilt, and subtle click particles. All non-essential motion stops under `prefers-reduced-motion: reduce`.
 
 ## Major Decisions (One-Line Reasons, R-31)
 
-- **Color palette**: Monochrome `#FFFFFF` / `#161616` with warm cream `#F7F5F0` media wells lets multi-brand portfolio work (logistics blue, chartreuse NUMU, healthcare teal) sit side by side without clashing.
-- **Single deliberate accent (`#248252`)**: Used solely to mark live availability and passing QA checks while passing both 3:1 non-text and 4.5:1 normal-text WCAG AA contrast on white (4.78:1).
-- **Typography (`Geist` & `Geist Mono`)**: Requested by the owner to pair crisp geometric neo-grotesque headlines (`-0.04em` tracking) with tabular monospace test-case IDs (`TC-LGN-001`) in QA artifacts.
-- **Single-column 720px layout**: Modeled on the owner's chosen reference (`hisyamfakhrudin.com`) so recruiters scan one clear reading spine from greeting to case studies to experience without competing sidebars.
-- **Varied border-radius scale (`6px` / `10px` / `14px` / `20px` / `999px`)**: Distinguishes static skill tags (`6px`), tool tiles and segmented controls (`10px`), media stages (`14px`), section panels (`20px`), and primary action buttons (`999px`).
-- **Selective elevation & glass**: Soft shadow and subtle translucency apply only to the floating sticky navbar (1 element) and active modal overlay so resting sections stay grounded on the page plane.
-- **Selective directional arrows (`↓`, `↗`)**: `↓` marks the hero button that scrolls down to `#work`, and `↗` marks links that open an external destination or new PDF tab; internal toggles and buttons carry no decorative arrows.
-- ** Editorial QA spec sheets instead of fake terminals**: QA project covers render structured specification sheets with real test IDs and CV metrics rather than decorative macOS terminal chrome.
-- **Responsive tool icon grid**: Shows clean monochrome-to-color brand icons with hover tooltips on pointer devices, and reveals visible text captions automatically on touch screens (`hover: none`) so mobile readers never face hover-only UI.
+- **Color palette (`#FFFFFF` / `#F7F8FA` / `#030712` / `#4A5565` / `#5A6475`)**: Pulled from Daffa's Figma file (`#030712` ink, `#4A5565` body, `#F7F8FA` surfaces, `#DFE1E5` borders) with muted grey darkened from `#7E7E7E` to `#5A6475` so 12px captions pass WCAG AA (`5.62:1` on `#F7F8FA`).
+- **Tactile dark-slate primary buttons (`#1E2939 -> #101828`, `12px` radius)**: Matches Figma node `2112:5466` to give primary actions (`Resume`, `View My Work`, `View Resume`, `Send message`) clear weight against flat `#F7F8FA` surfaces.
+- **Single deliberate resting accent (`#22804F`)**: Marks live work availability and confirmed copy states (`4.92:1` contrast on `#FFFFFF`).
+- **5-tier typographic hierarchy (`Geist`, `Geist Mono`, italic serif quotes)**: Separates `44px` display H1s, `22px` panel H2s, `19px` project H3s, `15.5px` body copy, `12px` `Geist Mono` eyebrows/metadata, and `18px` italic serif coworker quotes (`Iowan Old Style` / `Georgia`) so headings and cards never flatten to the same size.
+- **760px single-column architecture (`40px` desktop panel padding)**: Matches Figma frames `2112:2081` and `2112:7991` for a focused reading spine across Home, About, Contact, and Project Detail views.
+- **2-state custom logos (`State=Off` monochrome -> `State=On` brand color)**: Exported from Figma component set `2111:1305` so collapsed work/education rows stay quiet until hovered or expanded.
+- **Multi-slide UI Exploration modal carousel**: Extends Figma frame `2112:5941` with in-modal slide navigation (`←`/`→`, dots, counter, keyboard arrows, swipe) driven by a repeatable `images` list in Sveltia CMS.
 
 ## Verified Contrast Pairings (WCAG 2.2 AA)
 
-- `#161616` on `#FFFFFF`: **18.10:1** (normal & large PASS)
-- `#161616` on `#F5F5F5`: **16.60:1** (normal & large PASS)
-- `#4A4A4A` on `#FFFFFF`: **8.86:1** (normal & large PASS)
-- `#4A4A4A` on `#F5F5F5`: **8.13:1** (normal & large PASS)
-- `#595959` on `#FFFFFF`: **7.00:1** (normal & large PASS)
-- `#595959` on `#F5F5F5`: **6.42:1** (normal & large PASS)
-- `#595959` on `#EEE9DF`: **5.79:1** (normal & large PASS)
-- `#248252` on `#FFFFFF`: **4.78:1** (normal text & 3:1 non-text indicator PASS)
-- `#1F6E45` on `#E8F5EE`: **5.55:1** (normal text PASS)
-- `#767676` control border on `#FFFFFF`: **4.54:1** (3:1 WCAG 1.4.11 boundary PASS)
+- `#030712` on `#FFFFFF`: **20.13:1** (PASS)
+- `#030712` on `#F7F8FA`: **18.95:1** (PASS)
+- `#4A5565` on `#FFFFFF`: **7.56:1** (PASS)
+- `#4A5565` on `#F7F8FA`: **7.11:1** (PASS)
+- `#5A6475` on `#FFFFFF`: **5.98:1** (PASS)
+- `#5A6475` on `#F7F8FA`: **5.62:1** (PASS)
+- `#FFFFFF` on `#1E2939` / `#101828`: **14.67:1 – 17.75:1** (PASS)
+- `#22804F` on `#FFFFFF`: **4.92:1** (normal text & 3:1 non-text PASS)
+- `#737B8C` control border on `#FFFFFF`: **4.25:1** (3:1 WCAG 1.4.11 boundary PASS)

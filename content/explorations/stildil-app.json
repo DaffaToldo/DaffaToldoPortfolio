@@ -1,6 +1,17 @@
 {
-  "title": "Stildil, fashion store mobile app",
+  "title": "Stildil · Fashion Store",
   "image": "/uploads/explorations/stildil-app.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 13
+  "order": 12,
+  "subtitle": "Mobile App & Web Storefront · Fashion",
+  "images": [
+    {
+      "image": "/uploads/explorations/stildil-app.webp",
+      "caption": "Mobile shopping experience"
+    },
+    {
+      "image": "/uploads/explorations/stildil-landing.webp",
+      "caption": "Web collection storefront"
+    }
+  ]
 }

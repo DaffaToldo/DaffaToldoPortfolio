@@ -32,11 +32,12 @@ export default function Hero({ site, introReady }) {
   };
 
   return (
-    <Reveal as="section" className="panel panel-hero" aria-labelledby="hero-heading">
+    <Reveal as="section" className="panel" aria-labelledby="hero-heading">
       <div className="hero-inner">
         <GreetingText
           text={site.greeting}
           autoPlayDelay={introReady ? 180 : null}
+          settleColor="#030712"
           interactive
         />
 
@@ -55,7 +56,7 @@ export default function Hero({ site, introReady }) {
             onPointerMove={handleMagneticMove}
             onPointerLeave={handleMagneticLeave}
           >
-            <span>View my work</span>
+            <span>View My Work</span>
             <span className="btn-arrow" aria-hidden="true">
               ↓
             </span>

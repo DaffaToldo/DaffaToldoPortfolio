@@ -1,6 +1,13 @@
 {
-  "title": "Bijiko Dua, POS system",
+  "title": "Bijiko Dua · POS System",
   "image": "/uploads/explorations/bijiko-dua-pos.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 8
+  "order": 7,
+  "subtitle": "Tablet POS · F&B Checkout",
+  "images": [
+    {
+      "image": "/uploads/explorations/bijiko-dua-pos.webp",
+      "caption": "Bijiko Dua · POS System"
+    }
+  ]
 }

@@ -15,7 +15,7 @@ export default function ProjectCard({ project, priority = false, delay = 0 }) {
     el.style.setProperty('--spot-y', `${y.toFixed(1)}%`);
   };
 
-  const metaItems = [project.type, project.role].filter(Boolean);
+  const eyebrowLeft = [project.type, project.role].filter(Boolean).join(' · ');
 
   return (
     <Reveal as="article" className="work-card" delay={delay}>
@@ -39,19 +39,13 @@ export default function ProjectCard({ project, priority = false, delay = 0 }) {
 
         <div className="work-body">
           <div className="work-eyebrow">
-            <span className="work-client">
-              {[project.client, project.status].filter(Boolean).join(' · ')}
-            </span>
-            {project.year ? <span className="work-year">{project.year}</span> : null}
+            <span>{eyebrowLeft || project.client}</span>
+            {project.year ? <span>{project.year}</span> : null}
           </div>
 
           <h3 className="work-title">{project.title}</h3>
 
           {project.summary ? <p className="work-summary">{project.summary}</p> : null}
-
-          {metaItems.length > 0 ? (
-            <p className="work-meta">{metaItems.join(' · ')}</p>
-          ) : null}
         </div>
       </Link>
     </Reveal>

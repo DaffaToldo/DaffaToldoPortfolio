@@ -1,17 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import AboutSection from '../components/AboutSection';
 import Hero from '../components/Hero';
 import WorkSection from '../components/WorkSection';
-import {
-  experiences,
-  explorations,
-  projects,
-  references,
-  site,
-  skillGroups,
-  tools,
-} from '../lib/content';
+import { explorations, projects, site } from '../lib/content';
 
 export default function Home({ introReady }) {
   const location = useLocation();
@@ -40,13 +31,6 @@ export default function Home({ introReady }) {
         projects={projects}
         explorations={explorations}
         socials={site.socials}
-      />
-      <AboutSection
-        site={site}
-        experiences={experiences}
-        skillGroups={skillGroups}
-        tools={tools}
-        references={references}
       />
     </div>
   );

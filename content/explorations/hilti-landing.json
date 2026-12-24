@@ -1,6 +1,17 @@
 {
-  "title": "Hilti, health insurance landing page",
+  "title": "Hilti · Health Insurance",
   "image": "/uploads/explorations/hilti-landing.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 1
+  "order": 1,
+  "subtitle": "Landing Page & Member Dashboard · Healthcare",
+  "images": [
+    {
+      "image": "/uploads/explorations/hilti-landing.webp",
+      "caption": "Marketing landing page"
+    },
+    {
+      "image": "/uploads/explorations/hilti-dashboard.webp",
+      "caption": "Policyholder analytics dashboard"
+    }
+  ]
 }

@@ -7,6 +7,8 @@ import Nav from './components/Nav';
 import Preloader from './components/Preloader';
 import ResumeModal from './components/ResumeModal';
 import { site } from './lib/content';
+import About from './pages/About';
+import Contact from './pages/Contact';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import ProjectDetail from './pages/ProjectDetail';
@@ -85,12 +87,14 @@ export default function App() {
 
       <Preloader
         greeting={site.preloaderGreeting || "Hi, I'm Daffa."}
+        logo={site.logo}
         onDone={handleIntroDone}
       />
 
       <ClickParticles />
 
       <Nav
+        logo={site.logo}
         onOpenResume={handleOpenResume}
         resumeOpen={resumeOpen}
         resumeTriggerRef={resumeTriggerRef}
@@ -100,13 +104,15 @@ export default function App() {
         <RouteErrorBoundary>
           <Routes>
             <Route path="/" element={<Home introReady={introReady} />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact onOpenResume={handleOpenResume} />} />
             <Route path="/work/:slug" element={<ProjectDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </RouteErrorBoundary>
       </main>
 
-      <Footer site={site} onOpenResume={handleOpenResume} />
+      <Footer site={site} />
 
       <ResumeModal
         open={resumeOpen}

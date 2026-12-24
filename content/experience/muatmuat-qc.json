@@ -9,5 +9,7 @@
     "Executed ~50 test cases per module across 20+ marketplace sub-categories",
     "Reported 100+ bugs, tracked and documented in spreadsheets",
     "Retested fixes to verify resolutions before closing issues"
-  ]
+  ],
+  "logo": "/uploads/logos/muatmuat-on.webp",
+  "logoMono": "/uploads/logos/muatmuat-off.webp"
 }

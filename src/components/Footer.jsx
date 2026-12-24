@@ -1,25 +1,10 @@
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import CopyEmail from './CopyEmail';
 import Reveal from './Reveal';
 
-export default function Footer({ site, onOpenResume }) {
+export default function Footer({ site }) {
   const location = useLocation();
-  const navigate = useNavigate();
-
-  const handleSectionLink = (event, id) => {
-    if (location.pathname === '/') {
-      const target = document.getElementById(id);
-      if (target) {
-        event.preventDefault();
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-        window.history.replaceState(null, '', `/#${id}`);
-      }
-      return;
-    }
-    event.preventDefault();
-    navigate(`/#${id}`);
-  };
+  const isContactPage = location.pathname === '/contact';
 
   const handleBackToTop = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,93 +18,62 @@ export default function Footer({ site, onOpenResume }) {
   ].filter(Boolean);
 
   return (
-    <footer id="contact" className="site-footer" aria-labelledby="contact-heading">
-      <div className="container">
-        <Reveal className="footer-top">
-          <div className="footer-cta-block">
-            {site.footerEyebrow ? (
-              <p className="footer-eyebrow">{site.footerEyebrow}</p>
-            ) : null}
+    <footer className="container site-footer-wrap" aria-label="Footer">
+      {!isContactPage ? (
+        <Reveal as="section" className="panel contact-cta-panel" aria-labelledby="footer-cta-heading">
+          {site.footerEyebrow ? (
+            <p className="mono-eyebrow">{site.footerEyebrow}</p>
+          ) : null}
 
-            <h2 id="contact-heading">
-              <a
-                href={`mailto:${site.email}`}
-                className="footer-heading-link"
-              >
-                <span>{site.footerHeading}</span>
-              </a>
-            </h2>
+          <h2 id="footer-cta-heading">
+            <Link to="/contact" className="contact-cta-heading">
+              {site.footerHeading}
+            </Link>
+          </h2>
 
+          <div className="contact-cta-meta">
             <CopyEmail email={site.email} />
-          </div>
 
-          <div className="footer-cols">
             {site.socials?.length > 0 ? (
-              <div>
-                <p className="footer-col-title">Elsewhere</p>
-                <ul className="footer-list">
-                  {site.socials.map((item) => (
-                    <li key={item.label}>
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="footer-link"
-                      >
-                        <span>{item.label}</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-
-            <div>
-              <p className="footer-col-title">Site</p>
-              <ul className="footer-list">
-                <li>
-                  <a
-                    href="/#work"
-                    className="footer-link"
-                    onClick={(e) => handleSectionLink(e, 'work')}
-                  >
-                    Work
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/#about"
-                    className="footer-link"
-                    onClick={(e) => handleSectionLink(e, 'about')}
-                  >
-                    About
-                  </a>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="footer-link"
-                    onClick={onOpenResume}
-                  >
-                    Resume
-                  </button>
-                </li>
+              <ul className="social-inline-list" aria-label="Social links">
+                {site.socials.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      <span>{item.label}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
               </ul>
-            </div>
+            ) : null}
           </div>
         </Reveal>
+      ) : null}
 
-        <div className="footer-bottom">
-          <p className="footer-copy">{colophonParts.join(' · ')}</p>
-          <button
-            type="button"
-            className="back-top-btn"
-            onClick={handleBackToTop}
-          >
-            Back to top
-          </button>
-        </div>
+      <div className="colophon-bar">
+        <p className="footer-copy">{colophonParts.join(' · ')}</p>
+        <button
+          type="button"
+          className="back-top-btn"
+          aria-label="Back to top"
+          title="Back to top"
+          onClick={handleBackToTop}
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </div>
     </footer>
   );

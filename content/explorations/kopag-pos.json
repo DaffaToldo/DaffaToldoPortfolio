@@ -1,6 +1,13 @@
 {
-  "title": "Kopag, mobile POS app",
+  "title": "Kopag · Mobile POS",
   "image": "/uploads/explorations/kopag-pos.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 4
+  "order": 3,
+  "subtitle": "Mobile App · Point of Sale",
+  "images": [
+    {
+      "image": "/uploads/explorations/kopag-pos.webp",
+      "caption": "Kopag · Mobile POS"
+    }
+  ]
 }

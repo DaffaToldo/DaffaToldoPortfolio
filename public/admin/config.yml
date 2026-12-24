@@ -19,7 +19,7 @@ collections:
   - name: projects
     label: Projects
     label_singular: Project
-    description: Work shown in the Product, Brand Identity and QA tabs. Each project gets its own detail page.
+    description: Work shown in the Product, Brand Identity and Quality Assurance tabs.
     folder: content/projects
     format: json
     extension: json
@@ -39,7 +39,7 @@ collections:
         options:
           - { label: Product, value: product }
           - { label: Brand Identity, value: brand }
-          - { label: QA, value: qa }
+          - { label: Quality Assurance, value: qa }
       - { name: client, label: Client / Project name, widget: string }
       - { name: status, label: Status, widget: string, required: false, hint: "e.g. Shipped, Concept, Automation" }
       - { name: year, label: Year, widget: string }
@@ -72,7 +72,7 @@ collections:
   - name: explorations
     label: UI Explorations
     label_singular: Exploration
-    description: Grid of UI shots under the Product tab.
+    description: 3-column UI shot grid under Product. Add multiple images to show an interactive carousel inside the modal.
     folder: content/explorations
     format: json
     extension: json
@@ -82,14 +82,67 @@ collections:
     sortable_fields: [order, title]
     fields:
       - { name: title, label: Title, widget: string }
-      - { name: image, label: Image, widget: image }
-      - { name: link, label: Link, widget: string, required: false, hint: Dribbble or Behance URL }
+      - { name: subtitle, label: Subtitle / Category, widget: string, required: false, hint: "Shown under the title in the preview modal, e.g. Web Dashboard · Healthcare" }
+      - { name: image, label: Grid cover thumbnail, widget: image }
+      - name: images
+        label: Modal carousel slides
+        label_singular: Slide
+        widget: list
+        required: false
+        hint: Add 2 or more slides to display an interactive carousel when this exploration is opened.
+        fields:
+          - { name: image, label: Slide image, widget: image }
+          - { name: caption, label: Slide caption, widget: string, required: false }
+      - { name: link, label: Dribbble / Behance URL, widget: string, required: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 99 }
+
+  - name: experience
+    label: Work Experience
+    label_singular: Experience
+    folder: content/experience
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: company
+    summary: "{{company}} · {{role}}"
+    sortable_fields: [order, company]
+    fields:
+      - { name: company, label: Company, widget: string }
+      - { name: role, label: Role, widget: string }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: start, label: Start, widget: string, hint: "e.g. Apr 2022" }
+      - { name: end, label: End, widget: string, hint: "e.g. Feb 2026 or Present" }
+      - { name: logo, label: Active / Colored logo, widget: image, required: false }
+      - { name: logoMono, label: Resting monochrome logo, widget: image, required: false }
+      - { name: bullets, label: Highlights, widget: list, field: { name: item, label: Highlight, widget: text } }
+      - { name: order, label: Order (1 = top), widget: number, value_type: int, default: 99 }
+
+  - name: education
+    label: Education & Bootcamp
+    label_singular: Entry
+    folder: content/education
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: institution
+    summary: "{{institution}} · {{program}}"
+    sortable_fields: [order, institution]
+    fields:
+      - { name: institution, label: School / Program provider, widget: string }
+      - { name: program, label: Degree / Bootcamp track, widget: string }
+      - { name: location, label: Location, widget: string, required: false }
+      - { name: period, label: Period, widget: string, hint: "e.g. 2017 – 2020 or Dec 2026" }
+      - { name: logo, label: Active / Colored logo, widget: image, required: false }
+      - { name: logoMono, label: Resting monochrome logo, widget: image, required: false }
+      - { name: bullets, label: Highlights (optional), widget: list, required: false, field: { name: item, label: Highlight, widget: text } }
       - { name: order, label: Order, widget: number, value_type: int, default: 99 }
 
   - name: references
-    label: References
+    label: References (From Co-workers)
     label_singular: Reference
-    description: Quotes from coworkers and leads. The section stays hidden until at least one entry exists.
+    description: Quotes from coworkers and leads shown on the About page.
     folder: content/references
     format: json
     extension: json
@@ -106,37 +159,17 @@ collections:
       - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
       - { name: order, label: Order, widget: number, value_type: int, default: 99 }
 
-  - name: experience
-    label: Experience
-    label_singular: Experience
-    folder: content/experience
-    format: json
-    extension: json
-    create: true
-    slug: "{{slug}}"
-    identifier_field: company
-    summary: "{{company}} · {{role}}"
-    sortable_fields: [order, company]
-    fields:
-      - { name: company, label: Company, widget: string }
-      - { name: role, label: Role, widget: string }
-      - { name: location, label: Location, widget: string, required: false }
-      - { name: start, label: Start, widget: string, hint: "e.g. Apr 2022" }
-      - { name: end, label: End, widget: string, hint: "e.g. Feb 2026 or Present" }
-      - { name: logo, label: Logo, widget: image, required: false }
-      - { name: bullets, label: Highlights, widget: list, field: { name: item, label: Highlight, widget: text } }
-      - { name: order, label: Order (1 = top), widget: number, value_type: int, default: 99 }
-
   - name: settings
     label: Site Settings
     files:
       - name: site
-        label: General, Hero, About & Footer
+        label: General, Hero, About, Contact & Footer
         file: content/settings/site.json
         format: json
         fields:
           - { name: name, label: Short name, widget: string }
           - { name: fullName, label: Full name, widget: string }
+          - { name: logo, label: Navbar logo mark, widget: image, required: false }
           - { name: preloaderGreeting, label: Preloader greeting, widget: string }
           - { name: greeting, label: Hero greeting, widget: string }
           - { name: headline, label: Hero headline, widget: text }
@@ -152,17 +185,19 @@ collections:
               - { name: label, label: Label, widget: string }
               - { name: url, label: URL, widget: string }
           - name: resumes
-            label: Resumes (Resume popup)
+            label: Resumes (2-card Resume modal)
             widget: list
             fields:
-              - { name: label, label: Label, widget: string }
+              - { name: label, label: Card title, widget: string }
               - { name: description, label: Description, widget: string, required: false }
+              - { name: image, label: Preview thumbnail, widget: image, required: false }
               - { name: file, label: PDF file, widget: file }
-          - { name: aboutPhoto, label: About photo, widget: image }
+          - { name: aboutPhoto, label: About banner photo, widget: image }
           - { name: aboutStory, label: About story, widget: markdown }
-          - { name: footerEyebrow, label: Footer eyebrow, widget: string }
-          - { name: footerHeading, label: Footer heading, widget: string }
-          - { name: footerNote, label: Footer note, widget: string }
+          - { name: contactIntro, label: Contact page intro, widget: text, required: false }
+          - { name: footerEyebrow, label: Contact CTA eyebrow, widget: string }
+          - { name: footerHeading, label: Contact CTA heading, widget: string }
+          - { name: footerNote, label: Footer colophon note, widget: string }
           - { name: seoTitle, label: SEO title, widget: string }
           - { name: seoDescription, label: SEO description, widget: text }
       - name: skills
@@ -181,10 +216,15 @@ collections:
         file: content/settings/tools.json
         format: json
         fields:
-          - name: tools
-            label: Tools
-            label_singular: Tool
+          - name: groups
+            label: Tool groups
             widget: list
             fields:
-              - { name: name, label: Name, widget: string }
-              - { name: icon, label: Icon (SVG or PNG, square), widget: image }
+              - { name: name, label: Group name, widget: string }
+              - name: tools
+                label: Tools
+                label_singular: Tool
+                widget: list
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: icon, label: Icon (SVG or PNG, square), widget: image }

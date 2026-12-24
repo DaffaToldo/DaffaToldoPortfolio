@@ -1,6 +1,13 @@
 {
-  "title": "Drops, e-commerce mobile app",
+  "title": "Drops · E-commerce App",
   "image": "/uploads/explorations/drops-ecommerce.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 6
+  "order": 5,
+  "subtitle": "Mobile App · Footwear Retail",
+  "images": [
+    {
+      "image": "/uploads/explorations/drops-ecommerce.webp",
+      "caption": "Drops · E-commerce App"
+    }
+  ]
 }

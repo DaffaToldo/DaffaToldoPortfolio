@@ -1,6 +1,13 @@
 {
-  "title": "OmahQ, real estate dashboard",
+  "title": "OmahQ · Property Dashboard",
   "image": "/uploads/explorations/omahq-dashboard.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 12
+  "order": 11,
+  "subtitle": "Web Application · Map Discovery",
+  "images": [
+    {
+      "image": "/uploads/explorations/omahq-dashboard.webp",
+      "caption": "OmahQ · Property Dashboard"
+    }
+  ]
 }

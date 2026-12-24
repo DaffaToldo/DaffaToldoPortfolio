@@ -11,5 +11,7 @@
     "Ran usability testing to identify issues and improve the experience",
     "Translated complex logistics workflows into intuitive flows and interfaces",
     "Collaborated with product managers, business analysts and stakeholders"
-  ]
+  ],
+  "logo": "/uploads/logos/muatmuat-on.webp",
+  "logoMono": "/uploads/logos/muatmuat-off.webp"
 }

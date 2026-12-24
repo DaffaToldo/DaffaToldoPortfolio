@@ -6,21 +6,57 @@ function initialsOf(name = '') {
   return (parts[0][0] + parts[1][0]).toUpperCase();
 }
 
+export function LogoBadge({ logo, logoMono, label }) {
+  if (!logo && !logoMono) {
+    return (
+      <span className="logo-2state" aria-hidden="true">
+        {initialsOf(label)}
+      </span>
+    );
+  }
+  const restSrc = logoMono || logo;
+  const activeSrc = logo || logoMono;
+
+  return (
+    <span className="logo-2state" aria-hidden="true">
+      <img src={restSrc} alt="" width="44" height="44" loading="lazy" />
+      {activeSrc !== restSrc ? (
+        <img
+          src={activeSrc}
+          alt=""
+          width="44"
+          height="44"
+          loading="lazy"
+          className="logo-img-on"
+        />
+      ) : null}
+    </span>
+  );
+}
+
 export default function ExperienceAccordion({ experiences = [] }) {
-  const [openSlug, setOpenSlug] = useState(() => experiences[0]?.slug || null);
+  const [openSlug, setOpenSlug] = useState(
+    () => experiences.find((e) => e.slug === 'muatmuat')?.slug || experiences[0]?.slug || null,
+  );
 
   if (!experiences.length) {
     return (
       <div className="state-box">
         <p className="state-title">No experience entries yet</p>
-        <p className="state-desc">Add work history items in /admin under Experience.</p>
+        <p className="state-desc">Add work history items in /admin under Work Experience.</p>
       </div>
     );
   }
 
   return (
     <div>
-      <h3 className="subblock-title">Working experience</h3>
+      <div className="subblock-head">
+        <h2 className="subblock-title">Work experience</h2>
+        <p className="subblock-desc">
+          Product design, visual identity, and quality control across logistics and client teams.
+        </p>
+      </div>
+
       <ul className="exp-list">
         {experiences.map((item) => {
           const isOpen = openSlug === item.slug;
@@ -36,13 +72,11 @@ export default function ExperienceAccordion({ experiences = [] }) {
                 aria-controls={panelId}
                 onClick={() => setOpenSlug(isOpen ? null : item.slug)}
               >
-                <span className="exp-logo" aria-hidden="true">
-                  {item.logo ? (
-                    <img src={item.logo} alt="" width="38" height="38" loading="lazy" />
-                  ) : (
-                    initialsOf(item.company)
-                  )}
-                </span>
+                <LogoBadge
+                  logo={item.logo}
+                  logoMono={item.logoMono}
+                  label={item.company}
+                />
 
                 <span className="exp-main">
                   <span className="exp-company">{item.company}</span>
@@ -54,7 +88,7 @@ export default function ExperienceAccordion({ experiences = [] }) {
                 <span className="exp-right">
                   {dateRange ? <span className="exp-dates">{dateRange}</span> : null}
                   <span className="exp-icon" aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <svg width="13" height="13" viewBox="0 0 12 12" fill="none">
                       <path
                         d="M6 2V10M2 6H10"
                         stroke="currentColor"

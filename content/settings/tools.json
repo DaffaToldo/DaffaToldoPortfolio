@@ -1,68 +1,35 @@
 {
-  "tools": [
+  "groups": [
     {
-      "name": "Figma",
-      "icon": "/uploads/tools/figma.svg"
+      "name": "Product & Brand Design",
+      "tools": [
+        { "name": "Figma", "icon": "/uploads/tools/figma.svg" },
+        { "name": "FigJam", "icon": "/uploads/tools/figjam.svg" },
+        { "name": "Adobe Illustrator", "icon": "/uploads/tools/illustrator.svg" },
+        { "name": "Adobe Photoshop", "icon": "/uploads/tools/photoshop.svg" },
+        { "name": "Adobe XD", "icon": "/uploads/tools/adobe-xd.svg" },
+        { "name": "Notion", "icon": "/uploads/tools/notion.svg" },
+        { "name": "ClickUp", "icon": "/uploads/tools/clickup.svg" }
+      ]
     },
     {
-      "name": "FigJam",
-      "icon": "/uploads/tools/figjam.svg"
+      "name": "Quality Assurance & Code",
+      "tools": [
+        { "name": "Cypress", "icon": "/uploads/tools/cypress.svg" },
+        { "name": "Postman", "icon": "/uploads/tools/postman.svg" },
+        { "name": "JavaScript", "icon": "/uploads/tools/javascript.svg" },
+        { "name": "SQL", "icon": "/uploads/tools/sql.svg" },
+        { "name": "GitHub", "icon": "/uploads/tools/github.svg" },
+        { "name": "Google Sheets", "icon": "/uploads/tools/google-sheets.svg" }
+      ]
     },
     {
-      "name": "Adobe Illustrator",
-      "icon": "/uploads/tools/illustrator.svg"
-    },
-    {
-      "name": "Adobe Photoshop",
-      "icon": "/uploads/tools/photoshop.svg"
-    },
-    {
-      "name": "Adobe XD",
-      "icon": "/uploads/tools/adobe-xd.svg"
-    },
-    {
-      "name": "Notion",
-      "icon": "/uploads/tools/notion.svg"
-    },
-    {
-      "name": "ClickUp",
-      "icon": "/uploads/tools/clickup.svg"
-    },
-    {
-      "name": "Cypress",
-      "icon": "/uploads/tools/cypress.svg"
-    },
-    {
-      "name": "Postman",
-      "icon": "/uploads/tools/postman.svg"
-    },
-    {
-      "name": "JavaScript",
-      "icon": "/uploads/tools/javascript.svg"
-    },
-    {
-      "name": "SQL",
-      "icon": "/uploads/tools/sql.svg"
-    },
-    {
-      "name": "GitHub",
-      "icon": "/uploads/tools/github.svg"
-    },
-    {
-      "name": "Google Sheets",
-      "icon": "/uploads/tools/google-sheets.svg"
-    },
-    {
-      "name": "ChatGPT",
-      "icon": "/uploads/tools/chatgpt.svg"
-    },
-    {
-      "name": "Gemini",
-      "icon": "/uploads/tools/gemini.svg"
-    },
-    {
-      "name": "Autopilots",
-      "icon": "/uploads/tools/autopilots.svg"
+      "name": "AI Workflow",
+      "tools": [
+        { "name": "ChatGPT", "icon": "/uploads/tools/chatgpt.svg" },
+        { "name": "Gemini", "icon": "/uploads/tools/gemini.svg" },
+        { "name": "Autopilots", "icon": "/uploads/tools/autopilots.svg" }
+      ]
     }
   ]
 }

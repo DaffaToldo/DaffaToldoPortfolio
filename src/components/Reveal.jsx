@@ -36,7 +36,7 @@ export default function Reveal({
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
+      { rootMargin: '0px 0px -24px 0px', threshold: 0 },
     );
 
     observer.observe(node);

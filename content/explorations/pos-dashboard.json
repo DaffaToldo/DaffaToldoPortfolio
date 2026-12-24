@@ -1,6 +1,13 @@
 {
-  "title": "Dashboard POS system",
+  "title": "Dashboard POS System",
   "image": "/uploads/explorations/pos-dashboard.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 3
+  "order": 2,
+  "subtitle": "Web Dashboard · Retail Operations",
+  "images": [
+    {
+      "image": "/uploads/explorations/pos-dashboard.webp",
+      "caption": "Dashboard POS System"
+    }
+  ]
 }

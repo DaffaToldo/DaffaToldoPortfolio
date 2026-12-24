@@ -1,6 +1,13 @@
 {
-  "title": "Real estate mobile app",
+  "title": "Real Estate Mobile App",
   "image": "/uploads/explorations/real-estate-app.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 5
+  "order": 4,
+  "subtitle": "Mobile App · Property Discovery",
+  "images": [
+    {
+      "image": "/uploads/explorations/real-estate-app.webp",
+      "caption": "Real Estate Mobile App"
+    }
+  ]
 }

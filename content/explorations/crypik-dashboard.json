@@ -1,6 +1,13 @@
 {
-  "title": "Crypik, crypto wallet dashboard",
+  "title": "Crypik · Crypto Wallet",
   "image": "/uploads/explorations/crypik-dashboard.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 15
+  "order": 13,
+  "subtitle": "Web Dashboard · Portfolio Tracking",
+  "images": [
+    {
+      "image": "/uploads/explorations/crypik-dashboard.webp",
+      "caption": "Crypik · Crypto Wallet"
+    }
+  ]
 }

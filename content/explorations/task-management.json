@@ -1,6 +1,13 @@
 {
-  "title": "Task management mobile app",
+  "title": "Task Management App",
   "image": "/uploads/explorations/task-management.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 10
+  "order": 9,
+  "subtitle": "Mobile App · Team Productivity",
+  "images": [
+    {
+      "image": "/uploads/explorations/task-management.webp",
+      "caption": "Task Management App"
+    }
+  ]
 }

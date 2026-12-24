@@ -16,6 +16,10 @@ const experienceModules = import.meta.glob('../../content/experience/*.json', {
   eager: true,
   import: 'default',
 });
+const educationModules = import.meta.glob('../../content/education/*.json', {
+  eager: true,
+  import: 'default',
+});
 const referenceModules = import.meta.glob('../../content/references/*.json', {
   eager: true,
   import: 'default',
@@ -51,7 +55,6 @@ marked.setOptions({
 export function renderMarkdown(source) {
   if (!source) return '';
   const html = marked.parse(String(source));
-  // Wrap GFM tables so narrow phones scroll the table container instead of the page.
   return html
     .replace(/<table>/g, '<div class="table-wrap"><table>')
     .replace(/<\/table>/g, '</table></div>');
@@ -60,6 +63,7 @@ export function renderMarkdown(source) {
 export const site = {
   name: 'Daffa Toldo',
   fullName: 'Muhammad Daffa Toldo Dharmawan',
+  logo: '/uploads/brand/logo.svg',
   preloaderGreeting: "Hi, I'm Daffa.",
   greeting: "Hey, I'm Daffa Toldo",
   headline: '',
@@ -70,9 +74,10 @@ export const site = {
   location: 'Jakarta, Indonesia',
   socials: [],
   resumes: [],
-  aboutPhoto: '/uploads/profile/avatar-default.svg',
+  aboutPhoto: '/uploads/profile/daffa-halftone.webp',
   aboutStory: '',
-  footerEyebrow: 'Hiring a designer or QA?',
+  contactIntro: '',
+  footerEyebrow: 'Looking for a designer or QA?',
   footerHeading: "Let's talk about a role or a project.",
   footerNote: '',
   seoTitle: 'Daffa Toldo',
@@ -81,7 +86,12 @@ export const site = {
 };
 
 export const skillGroups = Array.isArray(skillsRaw?.groups) ? skillsRaw.groups : [];
-export const tools = Array.isArray(toolsRaw?.tools) ? toolsRaw.tools : [];
+
+export const toolGroups = Array.isArray(toolsRaw?.groups)
+  ? toolsRaw.groups
+  : Array.isArray(toolsRaw?.tools)
+    ? [{ name: 'Toolkit', tools: toolsRaw.tools }]
+    : [];
 
 export const projects = collectEntries(projectModules, 'title').map((item) => ({
   highlights: [],
@@ -91,11 +101,46 @@ export const projects = collectEntries(projectModules, 'title').map((item) => ({
   ...item,
 }));
 
-export const explorations = collectEntries(explorationModules, 'title');
+export const explorations = collectEntries(explorationModules, 'title').map((item) => {
+  const rawSlides = Array.isArray(item.images) ? item.images.filter((s) => s && s.image) : [];
+  const slides = [];
+  const seen = new Set();
+
+  if (item.image) {
+    const firstMatch = rawSlides.find((s) => s.image === item.image);
+    slides.push({
+      image: item.image,
+      caption: firstMatch?.caption || item.title || '',
+    });
+    seen.add(item.image);
+  }
+  for (const slide of rawSlides) {
+    if (!seen.has(slide.image)) {
+      slides.push({
+        image: slide.image,
+        caption: slide.caption || item.title || '',
+      });
+      seen.add(slide.image);
+    }
+  }
+
+  return {
+    ...item,
+    image: item.image || slides[0]?.image || '',
+    slides,
+  };
+});
+
 export const experiences = collectEntries(experienceModules, 'company').map((item) => ({
   bullets: [],
   ...item,
 }));
+
+export const educationEntries = collectEntries(educationModules, 'institution').map((item) => ({
+  bullets: [],
+  ...item,
+}));
+
 export const references = collectEntries(referenceModules, 'name').filter(
   (item) => item.quote && item.name,
 );
@@ -103,7 +148,7 @@ export const references = collectEntries(referenceModules, 'name').filter(
 export const WORK_CATEGORIES = [
   { id: 'product', label: 'Product' },
   { id: 'brand', label: 'Brand Identity' },
-  { id: 'qa', label: 'QA' },
+  { id: 'qa', label: 'Quality Assurance' },
 ];
 
 export function getProjectBySlug(slug) {

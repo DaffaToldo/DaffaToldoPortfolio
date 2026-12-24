@@ -86,7 +86,6 @@ export default function WorkSection({ projects = [], explorations = [], socials 
           ) : null}
           {WORK_CATEGORIES.map((cat, idx) => {
             const selected = activeTab === cat.id;
-            const count = projects.filter((p) => p.category === cat.id).length;
             return (
               <button
                 key={cat.id}
@@ -104,7 +103,6 @@ export default function WorkSection({ projects = [], explorations = [], socials 
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
               >
                 <span>{cat.label}</span>
-                <span className="tab-count">{count}</span>
               </button>
             );
           })}

@@ -3,7 +3,9 @@ export default function SkillGroups({ groups = [] }) {
 
   return (
     <div>
-      <h3 className="subblock-title">Skills</h3>
+      <div className="subblock-head">
+        <h2 className="subblock-title">Skills</h2>
+      </div>
       <div className="skills-groups">
         {groups.map((group) => (
           <div key={group.name} className="skill-group">

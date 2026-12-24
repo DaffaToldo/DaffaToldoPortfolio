@@ -1,6 +1,13 @@
 {
-  "title": "Cafe POS system",
+  "title": "Cafe POS System",
   "image": "/uploads/explorations/cafe-pos.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 9
+  "order": 8,
+  "subtitle": "Tablet POS · Order Management",
+  "images": [
+    {
+      "image": "/uploads/explorations/cafe-pos.webp",
+      "caption": "Cafe POS System"
+    }
+  ]
 }

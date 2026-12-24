@@ -1,6 +1,13 @@
 {
-  "title": "Hasiu, real estate landing page",
+  "title": "Hasiu · Real Estate",
   "image": "/uploads/explorations/hasiu-landing.webp",
   "link": "https://dribbble.com/DaffaToldo",
-  "order": 11
+  "order": 10,
+  "subtitle": "Landing Page · Hospitality & Stays",
+  "images": [
+    {
+      "image": "/uploads/explorations/hasiu-landing.webp",
+      "caption": "Hasiu · Real Estate"
+    }
+  ]
 }
