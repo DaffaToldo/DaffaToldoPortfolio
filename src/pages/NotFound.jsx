@@ -8,15 +8,18 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="container detail-page">
-      <div className="panel state-box">
-        <h1 className="detail-title">Page not found</h1>
-        <p className="state-desc">
-          That URL does not match any page on this portfolio.
-        </p>
-        <Link to="/" className="btn-primary">
-          Return home
-        </Link>
+    <div className="spine-shell spine-page">
+      <div className="hatch-band" aria-hidden="true" />
+      <div className="panel">
+        <div className="state-box">
+          <h1 className="section-title">Page not found</h1>
+          <p className="state-desc">
+            That URL does not match any page on this portfolio.
+          </p>
+          <Link to="/" className="btn-primary">
+            Return home
+          </Link>
+        </div>
       </div>
     </div>
   );

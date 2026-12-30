@@ -60,21 +60,85 @@ export function renderMarkdown(source) {
     .replace(/<\/table>/g, '</table></div>');
 }
 
+export function parseMarkdownSections(source) {
+  if (!source) return [];
+  const lines = String(source).split(/\r?\n/);
+  const sections = [];
+  let current = null;
+
+  for (const line of lines) {
+    const match = line.match(/^##\s+(.+)$/);
+    if (match) {
+      if (current && current.lines.join('\n').trim()) {
+        sections.push({
+          heading: current.heading,
+          html: renderMarkdown(current.lines.join('\n')),
+        });
+      }
+      current = { heading: match[1].trim(), lines: [] };
+    } else {
+      if (!current) {
+        current = { heading: '', lines: [] };
+      }
+      current.lines.push(line);
+    }
+  }
+
+  if (current && current.lines.join('\n').trim()) {
+    sections.push({
+      heading: current.heading,
+      html: renderMarkdown(current.lines.join('\n')),
+    });
+  }
+
+  return sections;
+}
+
+export function isVideoAsset(src = '') {
+  const clean = String(src).split('?')[0].split('#')[0].toLowerCase();
+  return /\.(mp4|webm|mov|m4v|ogg)$/i.test(clean);
+}
+
+export function normalizeYearLabel(year = '') {
+  return String(year || '')
+    .replace(/\s*[\u2013\u2014-]\s*/g, ' - ')
+    .trim();
+}
+
+export function groupProjectsByYear(items = []) {
+  const groups = [];
+  const map = new Map();
+
+  for (const project of items) {
+    const label = normalizeYearLabel(project.year) || 'Selected';
+    if (!map.has(label)) {
+      const group = { year: label, items: [] };
+      map.set(label, group);
+      groups.push(group);
+    }
+    map.get(label).items.push(project);
+  }
+
+  return groups;
+}
+
 export const site = {
   name: 'Daffa Toldo',
   fullName: 'Muhammad Daffa Toldo Dharmawan',
   logo: '/uploads/brand/logo.svg',
-  preloaderGreeting: "Hi, I'm Daffa.",
-  greeting: "Hey, I'm Daffa Toldo",
+  avatar: '/uploads/profile/daffa-avatar.webp',
+  preloaderGreeting: "Hi, I'm Daffa Toldo",
+  greeting: "Hawoo, I'm Daffa Toldo.",
   headline: '',
   subtitle: '',
   availability: '',
   showAvailability: true,
   email: '',
-  location: 'Jakarta, Indonesia',
+  location: 'Surabaya, Indonesia',
   socials: [],
   resumes: [],
   aboutPhoto: '/uploads/profile/daffa-halftone.webp',
+  aboutMedia: [],
   aboutStory: '',
   contactIntro: '',
   footerEyebrow: 'Looking for a designer or QA?',
@@ -85,13 +149,25 @@ export const site = {
   ...siteRaw,
 };
 
+export const aboutMediaItems = Array.isArray(site.aboutMedia)
+  ? site.aboutMedia.filter((item) => item && item.file).slice(0, 5)
+  : [];
+
 export const skillGroups = Array.isArray(skillsRaw?.groups) ? skillsRaw.groups : [];
+
+export const allSkills = skillGroups.flatMap((group) =>
+  Array.isArray(group?.items) ? group.items : [],
+);
 
 export const toolGroups = Array.isArray(toolsRaw?.groups)
   ? toolsRaw.groups
   : Array.isArray(toolsRaw?.tools)
     ? [{ name: 'Toolkit', tools: toolsRaw.tools }]
     : [];
+
+export const allTools = toolGroups.flatMap((group) =>
+  Array.isArray(group?.tools) ? group.tools : [],
+);
 
 export const projects = collectEntries(projectModules, 'title').map((item) => ({
   highlights: [],
@@ -146,7 +222,8 @@ export const references = collectEntries(referenceModules, 'name').filter(
 );
 
 export const WORK_CATEGORIES = [
-  { id: 'product', label: 'Product' },
+  { id: 'product', label: 'Product Design' },
+  { id: 'exploration', label: 'UI Exploration' },
   { id: 'brand', label: 'Brand Identity' },
   { id: 'qa', label: 'Quality Assurance' },
 ];
@@ -155,12 +232,22 @@ export function getProjectBySlug(slug) {
   return projects.find((p) => p.slug === slug) || null;
 }
 
-export function getNextProject(currentSlug) {
-  if (!projects.length) return null;
-  const current = getProjectBySlug(currentSlug);
-  if (!current) return projects[0];
-  const sameCategory = projects.filter((p) => p.category === current.category);
-  const pool = sameCategory.length > 1 ? sameCategory : projects;
-  const idx = pool.findIndex((p) => p.slug === currentSlug);
-  return pool[(idx + 1) % pool.length] || null;
+export function getOtherProjects(currentSlug) {
+  return projects.filter((p) => p.slug !== currentSlug);
+}
+
+export function formatProjectDisplayTitle(project) {
+  if (!project) return '';
+  const title = String(project.title || '').trim();
+  const client = String(project.client || '').trim();
+  if (!client) return title;
+  if (title.toLowerCase().startsWith(client.toLowerCase())) {
+    return title
+      .replace(/^([^,:]+),\s*a\s+/i, '$1 - ')
+      .replace(/^([^:]+):\s+/i, '$1 - ');
+  }
+  if (/sanbercode/i.test(client)) {
+    return title;
+  }
+  return `${client} - ${title}`;
 }

@@ -1,35 +1,44 @@
-# Design System & Direction: Daffa Toldo Portfolio (Figma Sync)
+# Design System & Direction: Daffa Toldo Portfolio (Figma Design V.2)
 
-Reading this as: personal portfolio for hiring managers, design leads, and QA leads, in an ultra-minimal Swiss editorial single-column language synced to Daffa's Figma design with playful geometric motion moments, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
+Reading this as: personal portfolio for hiring managers, design leads, and QA leads, in an ultra-minimal Swiss editorial framed-spine language synced to Daffa's Figma Design V.2 (`node 2154:420`) with playful geometric motion moments and full Light/Dark theme support, dial ENERGY 2 / RHYTHM 3 / MOTION 2.
 
 ## Dials
 
 - `Dial: ENERGY 2 / RHYTHM 3 / MOTION 2`
-- **ENERGY 2**: Calm monochrome single-column editorial frame (`#FFFFFF` panels, `#DFE1E5` crisp borders, `#F7F8FA` soft inner surfaces, `#030712` deep slate-ink) paired with Daffa's halftone B&W portrait, 2-state brand badges, and the Beau Kelsey geometric preloader.
-- **RHYTHM 3**: Distinct multi-page and multi-section rhythm:
-  - `/`: Hero statement -> Tabbed Selected Work (`Product`, `Brand Identity`, `Quality Assurance`) + 3-column UI Explorations with multi-slide modal carousel -> Contact CTA panel & minimal colophon.
-  - `/about`: Full-width halftone portrait + narrative -> 2-state logo Work Experience accordion -> Education & Bootcamp ledger -> Grouped Skills & Discipline-grouped Tool icons -> Italic-serif Coworker References carousel.
-  - `/contact`: Direct channels + live Jakarta (WIB) availability panel -> Interactive validated inquiry composer with mailto + clipboard fallback.
-- **MOTION 2**: Preserves the approved choreography: once-per-session SVG blob preloader, replayable per-letter greeting bounce, single-pass viewport scroll reveals, spring tab pill, cursor spotlight, 3D reference card tilt, and subtle click particles. All non-essential motion stops under `prefers-reduced-motion: reduce`.
+- **ENERGY 2**: Calm 760px framed editorial sheet (`#FFFFFF` panels on `#F6F8FB` canvas in Light; `#0F1522` panels on `#080C14` canvas in Dark), `1px` crisp architectural borders, Daffa's circular halftone portrait, 2-state circular brand badges, and the Beau Kelsey geometric preloader.
+- **RHYTHM 3**: Distinct multi-page and multi-section rhythm separated by 32px diagonal hatch joints:
+  - `/`: Circular-avatar Hero + company badge stack -> 4-tab `My Works` (`Product Design`, `UI Exploration`, `Brand Identity`, `Quality Assurance`) with left-rail year timeline (`2022 - 2026`, `2024`, `2022`) or 2-column shot grid -> Italic-serif `From Co-Workers` carousel -> Display Contact CTA & minimal colophon.
+  - `/work`: Dedicated full archive across all 4 discipline tabs with deep-linkable `?tab=` filter state and modal preview carousel.
+  - `/about`: 5-slot photo/video bento collage (falling back cleanly to portrait banner until populated in `/admin`) + career narrative -> Circular 2-state Work Experience accordion + Education & Bootcamp ledger -> Outlined Skill chips & 44px Tool icon tiles -> Coworker References carousel.
+  - `/contact`: Display Contact intro with fan-out social badges & live Surabaya (WIB) time -> Validated inquiry composer with pill topic selector, `mailto:`, and clipboard fallback.
+  - `/work/:slug`: Display title + hero frame + 4-column soft metadata bar + 2-column editorial `## Heading` sections + alternating 2-col/full-width gallery + `Other Projects` horizontal carousel.
+- **MOTION 2**: Once-per-session SVG blob preloader, replayable per-letter greeting bounce, single-pass viewport scroll reveals, cursor spotlight on project covers, 3D reference card tilt, and subtle click particles. All non-essential motion stops under `prefers-reduced-motion: reduce`, and About videos provide an explicit play/pause toggle.
 
 ## Major Decisions (One-Line Reasons, R-31)
 
-- **Color palette (`#FFFFFF` / `#F7F8FA` / `#030712` / `#4A5565` / `#5A6475`)**: Pulled from Daffa's Figma file (`#030712` ink, `#4A5565` body, `#F7F8FA` surfaces, `#DFE1E5` borders) with muted grey darkened from `#7E7E7E` to `#5A6475` so 12px captions pass WCAG AA (`5.62:1` on `#F7F8FA`).
-- **Tactile dark-slate primary buttons (`#1E2939 -> #101828`, `12px` radius)**: Matches Figma node `2112:5466` to give primary actions (`Resume`, `View My Work`, `View Resume`, `Send message`) clear weight against flat `#F7F8FA` surfaces.
-- **Single deliberate resting accent (`#22804F`)**: Marks live work availability and confirmed copy states (`4.92:1` contrast on `#FFFFFF`).
-- **5-tier typographic hierarchy (`Geist`, `Geist Mono`, italic serif quotes)**: Separates `44px` display H1s, `22px` panel H2s, `19px` project H3s, `15.5px` body copy, `12px` `Geist Mono` eyebrows/metadata, and `18px` italic serif coworker quotes (`Iowan Old Style` / `Georgia`) so headings and cards never flatten to the same size.
-- **760px single-column architecture (`40px` desktop panel padding)**: Matches Figma frames `2112:2081` and `2112:7991` for a focused reading spine across Home, About, Contact, and Project Detail views.
-- **2-state custom logos (`State=Off` monochrome -> `State=On` brand color)**: Exported from Figma component set `2111:1305` so collapsed work/education rows stay quiet until hovered or expanded.
-- **Multi-slide UI Exploration modal carousel**: Extends Figma frame `2112:5941` with in-modal slide navigation (`←`/`→`, dots, counter, keyboard arrows, swipe) driven by a repeatable `images` list in Sveltia CMS.
+- **Framed 760px editorial spine (`#FFFFFF` on `#F6F8FB`, dark `#0F1522` on `#080C14`)**: Matches Figma V.2 frames (`2154:1439`, `2154:10043`, `2154:15237`) so every section reads like a continuous architectural sheet rather than disconnected floating cards.
+- **32px diagonal hatch section joints (`Vector 282`, R-07)**: Separates flush editorial panels with a tactile drafting-paper rule instead of covering the page background in decorative grid wallpaper.
+- **Light & Dark theme toggle in sticky navbar (R-21, R-34)**: Implements the sun/moon control from Figma V.2 navbar (`2154:12793`) with persistent `localStorage` state and WCAG AA verified tokens in both modes.
+- **Tactile primary buttons & active pills (`#1E2939 -> #101828` in Light, `#F8FAFC -> #E2E8F0` in Dark, R-01)**: Separates primary CTAs (`Resume`, active category pill, `View Resume`, `Send Message`) from flat `#FFFFFF` / `#0F1522` panels.
+- **Directional `↗` action tiles on timeline cards and external Dribbble/resume links (R-08)**: Signals navigation into a dedicated case study or external destination without placing decorative arrows on form submit or modal triggers.
+- **Single deliberate availability accent (`#029855` dot + `#1D7A49` / `#34D399` status, R-09, R-19)**: Static 8px dot marks real hiring availability from `site.json` without decorative glow or endless pulsing loops.
+- **Geist + Geist Mono + italic serif hierarchy (R-06)**: Differentiates `48px` display prompts, `20px` section headers, `16px` body copy, tabular year/date metadata, and `18px` italic serif coworker quotes (`Iowan Old Style` / `Georgia`).
+- **Circular 2-state company & education logos (`2154:9130`)**: Keeps resting rows visually quiet in monochrome (`State=Off`) and reveals brand color on hover, focus, or accordion expansion (`State=On`).
 
 ## Verified Contrast Pairings (WCAG 2.2 AA)
 
-- `#030712` on `#FFFFFF`: **20.13:1** (PASS)
-- `#030712` on `#F7F8FA`: **18.95:1** (PASS)
-- `#4A5565` on `#FFFFFF`: **7.56:1** (PASS)
-- `#4A5565` on `#F7F8FA`: **7.11:1** (PASS)
-- `#5A6475` on `#FFFFFF`: **5.98:1** (PASS)
-- `#5A6475` on `#F7F8FA`: **5.62:1** (PASS)
-- `#FFFFFF` on `#1E2939` / `#101828`: **14.67:1 – 17.75:1** (PASS)
-- `#22804F` on `#FFFFFF`: **4.92:1** (normal text & 3:1 non-text PASS)
-- `#737B8C` control border on `#FFFFFF`: **4.25:1** (3:1 WCAG 1.4.11 boundary PASS)
+### Light Mode
+- `#030712` ink on `#FFFFFF` / `#F7F8FA`: **20.13:1 / 18.95:1** (PASS)
+- `#4A5565` body on `#FFFFFF` / `#F7F8FA`: **7.56:1 / 7.11:1** (PASS)
+- `#5A6475` muted on `#FFFFFF` / `#F7F8FA`: **5.98:1 / 5.62:1** (PASS)
+- `#FFFFFF` button ink on `#1E2939`..`#101828`: **14.67:1 – 17.75:1** (PASS)
+- `#1D7A49` accent text on `#FFFFFF`: **5.41:1** (PASS)
+- `#737B8C` control border on `#FFFFFF`: **4.25:1** (3:1 WCAG 1.4.11 PASS)
+
+### Dark Mode
+- `#F3F5F8` ink on `#0F1522` / `#161F30`: **16.90:1 / 14.77:1** (PASS)
+- `#B8C2D2` body on `#0F1522` / `#161F30`: **10.05:1 / 8.78:1** (PASS)
+- `#96A3B8` muted on `#0F1522` / `#161F30`: **6.82:1 / 5.96:1** (PASS)
+- `#0B0F19` button ink on `#E2E8F0`..`#F8FAFC`: **15.36:1 – 18.39:1** (PASS)
+- `#34D399` accent on `#0F1522`: **9.53:1** (PASS)
+- `#64738C` control border on `#0F1522`: **3.66:1** (3:1 WCAG 1.4.11 PASS)

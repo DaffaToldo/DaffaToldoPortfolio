@@ -41,10 +41,11 @@ function ShapeGlyph({ kind, color }) {
   );
 }
 
-function playGreetingDance(rootEl, { stagger = 34, settleColor = '#4A4A4A' } = {}) {
+function playGreetingDance(rootEl, { stagger = 34 } = {}) {
   if (!rootEl || typeof window === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  const computedSettle = window.getComputedStyle(rootEl).color || 'currentColor';
   const cells = rootEl.querySelectorAll('[data-gcell]');
   let nonSpaceIdx = 0;
 
@@ -79,11 +80,11 @@ function playGreetingDance(rootEl, { stagger = 34, settleColor = '#4A4A4A' } = {
     if (glyph && typeof glyph.animate === 'function') {
       glyph.animate(
         [
-          { transform: 'translateY(0) scale(1)', color: settleColor, offset: 0 },
+          { transform: 'translateY(0) scale(1)', color: computedSettle, offset: 0 },
           { transform: 'translateY(10px) scale(0.75)', color: motif.color, offset: 0.22 },
           { transform: 'translateY(-6px) scale(1.06)', color: motif.color, offset: 0.52 },
           { transform: 'translateY(1px) scale(0.98)', color: nextMotif.color, offset: 0.78 },
-          { transform: 'translateY(0) scale(1)', color: settleColor, offset: 1 },
+          { transform: 'translateY(0) scale(1)', color: computedSettle, offset: 1 },
         ],
         {
           duration: 620,
@@ -100,15 +101,14 @@ export default function GreetingText({
   text,
   autoPlayDelay = 250,
   interactive = true,
-  settleColor = '#4A4A4A',
   className = '',
 }) {
   const rootRef = useRef(null);
   const chars = Array.from(text || '');
 
   const trigger = useCallback(() => {
-    playGreetingDance(rootRef.current, { stagger: 32, settleColor });
-  }, [settleColor]);
+    playGreetingDance(rootRef.current, { stagger: 32 });
+  }, []);
 
   useEffect(() => {
     if (autoPlayDelay === null) return undefined;
@@ -147,7 +147,7 @@ export default function GreetingText({
     <button
       type="button"
       className={`greeting-replay${className ? ` ${className}` : ''}`}
-      aria-label={`${text}. Replay greeting animation`}
+      aria-label={`${text} Replay greeting animation`}
       title="Replay greeting"
       onClick={trigger}
     >

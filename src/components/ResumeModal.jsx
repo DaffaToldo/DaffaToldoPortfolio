@@ -63,7 +63,7 @@ export default function ResumeModal({ open, onClose, resumes = [], triggerRef })
         <div className="modal-head">
           <div>
             <h2 id="resume-modal-title" className="modal-title">
-              Choose a resume
+              Choose A Resume
             </h2>
             <p className="modal-sub">
               Pick the version tailored to the role you are hiring for.
@@ -72,7 +72,7 @@ export default function ResumeModal({ open, onClose, resumes = [], triggerRef })
           <button
             ref={closeBtnRef}
             type="button"
-            className="modal-close"
+            className="icon-square-btn"
             aria-label="Close resume dialog"
             onClick={onClose}
           >
@@ -98,24 +98,11 @@ export default function ResumeModal({ open, onClose, resumes = [], triggerRef })
           <div className="resume-grid-2col">
             {resumes.map((item) => (
               <div key={item.label} className="resume-card">
-                <div style={{ display: 'grid', gap: '0.85rem' }}>
-                  {item.image ? (
-                    <div className="resume-thumb">
-                      <img
-                        src={item.image}
-                        alt={`${item.label} preview`}
-                        width="640"
-                        height="440"
-                        loading="lazy"
-                      />
-                    </div>
+                <div>
+                  <p className="resume-label">{item.label}</p>
+                  {item.description ? (
+                    <p className="resume-desc">{item.description}</p>
                   ) : null}
-                  <div>
-                    <p className="resume-label">{item.label}</p>
-                    {item.description ? (
-                      <p className="resume-desc">{item.description}</p>
-                    ) : null}
-                  </div>
                 </div>
 
                 <div className="resume-actions">
@@ -125,10 +112,7 @@ export default function ResumeModal({ open, onClose, resumes = [], triggerRef })
                     rel="noopener noreferrer"
                     className="btn-primary"
                   >
-                    <span>View Resume</span>
-                    <span className="ext-arrow" aria-hidden="true">
-                      ↗
-                    </span>
+                    View Resume
                   </a>
                   <a href={item.file} download className="btn-secondary">
                     Download

@@ -6,10 +6,7 @@ export default function EducationList({ entries = [] }) {
   return (
     <div>
       <div className="subblock-head">
-        <h2 className="subblock-title">Education &amp; bootcamp</h2>
-        <p className="subblock-desc">
-          Formal software engineering background and structured QA training.
-        </p>
+        <h2 className="subblock-title">Education &amp; Bootcamp</h2>
       </div>
 
       <ul className="exp-list">
@@ -31,7 +28,7 @@ export default function EducationList({ entries = [] }) {
 
               {item.period ? (
                 <span className="exp-dates" style={{ display: 'inline' }}>
-                  {item.period}
+                  {item.period.replace(/\s*[\u2013\u2014-]\s*/g, ' - ')}
                 </span>
               ) : null}
             </div>

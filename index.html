@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,16 +7,24 @@
     <title>Daffa Toldo · Product Designer, Brand Identity &amp; QA</title>
     <meta
       name="description"
-      content="Portfolio of Muhammad Daffa Toldo Dharmawan, a Jakarta-based product designer and brand identity designer who also does QA."
+      content="Portfolio of Muhammad Daffa Toldo Dharmawan, a Surabaya-based product designer and brand identity designer who also does QA."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Daffa Toldo · Product Designer, Brand Identity &amp; QA" />
     <meta
       property="og:description"
-      content="Product and brand designer with 4+ years in B2B logistics and digital products, now adding QA to the toolkit."
+      content="Product and brand designer with 5+ years in B2B logistics and digital products, now adding QA to the toolkit."
     />
     <meta property="og:image" content="/uploads/muatmuat/cover.webp" />
     <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      try {
+        var saved = localStorage.getItem('dt_theme_v2');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -170,10 +170,11 @@ collections:
           - { name: name, label: Short name, widget: string }
           - { name: fullName, label: Full name, widget: string }
           - { name: logo, label: Navbar logo mark, widget: image, required: false }
+          - { name: avatar, label: Hero circular avatar, widget: image, required: false }
           - { name: preloaderGreeting, label: Preloader greeting, widget: string }
           - { name: greeting, label: Hero greeting, widget: string }
-          - { name: headline, label: Hero headline, widget: text }
-          - { name: subtitle, label: Hero subtitle, widget: text }
+          - { name: headline, label: Hero headline, widget: text, required: false }
+          - { name: subtitle, label: Hero bio / subtitle, widget: text }
           - { name: availability, label: Availability label, widget: string }
           - { name: showAvailability, label: Show availability label, widget: boolean, default: true }
           - { name: email, label: Email, widget: string }
@@ -190,9 +191,19 @@ collections:
             fields:
               - { name: label, label: Card title, widget: string }
               - { name: description, label: Description, widget: string, required: false }
-              - { name: image, label: Preview thumbnail, widget: image, required: false }
+              - { name: image, label: Preview thumbnail (optional), widget: image, required: false }
               - { name: file, label: PDF file, widget: file }
-          - { name: aboutPhoto, label: About banner photo, widget: image }
+          - { name: aboutPhoto, label: About fallback banner photo, widget: image, required: false }
+          - name: aboutMedia
+            label: About 5-slot collage (photos or videos)
+            label_singular: Media item
+            widget: list
+            required: false
+            hint: "Upload up to 5 images (.webp, .jpg, .png) or videos (.mp4, .webm, .mov) for the About V.2 bento collage. When empty, the fallback portrait banner is shown."
+            fields:
+              - { name: file, label: Image or video file, widget: file }
+              - { name: caption, label: Alt text / caption, widget: string, required: false }
+              - { name: poster, label: Video poster thumbnail (optional), widget: image, required: false }
           - { name: aboutStory, label: About story, widget: markdown }
           - { name: contactIntro, label: Contact page intro, widget: text, required: false }
           - { name: footerEyebrow, label: Contact CTA eyebrow, widget: string }

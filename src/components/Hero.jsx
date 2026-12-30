@@ -1,66 +1,79 @@
-import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { experiences } from '../lib/content';
 import GreetingText from './GreetingText';
 import Reveal from './Reveal';
 
+const STACK_ORDER = ['git-solution', 'cmlabs', 'danaprospera', 'muatmuat', 'sogee'];
+
+function getHeroCompanyBadges() {
+  const bySlug = new Map(experiences.map((item) => [item.slug, item]));
+  const ordered = STACK_ORDER.map((slug) => bySlug.get(slug)).filter(Boolean);
+  if (ordered.length > 0) return ordered;
+
+  const seen = new Set();
+  return experiences.filter((item) => {
+    if (!item.logo || seen.has(item.company)) return false;
+    seen.add(item.company);
+    return true;
+  });
+}
+
 export default function Hero({ site, introReady }) {
-  const ctaRef = useRef(null);
-
-  const handleMagneticMove = (event) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const el = ctaRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.14;
-    const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.18;
-    el.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-  };
-
-  const handleMagneticLeave = () => {
-    if (ctaRef.current) {
-      ctaRef.current.style.transform = '';
-    }
-  };
-
-  const handleViewWork = (event) => {
-    const target = document.getElementById('work');
-    if (!target) return;
-    event.preventDefault();
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-    window.history.replaceState(null, '', '/#work');
-  };
+  const companyBadges = getHeroCompanyBadges();
+  const companyNames = companyBadges.map((c) => c.company).join(', ');
+  const bioCopy = site.subtitle || site.headline;
 
   return (
     <Reveal as="section" className="panel" aria-labelledby="hero-heading">
       <div className="hero-inner">
-        <GreetingText
-          text={site.greeting}
-          autoPlayDelay={introReady ? 180 : null}
-          settleColor="#030712"
-          interactive
-        />
+        <div className="hero-top">
+          {site.avatar ? (
+            <div className="hero-avatar">
+              <img
+                src={site.avatar}
+                alt={`Portrait of ${site.fullName || site.name}`}
+                width="96"
+                height="96"
+                fetchPriority="high"
+              />
+            </div>
+          ) : null}
 
-        <h1 id="hero-heading" className="hero-headline">
-          {site.headline}
-        </h1>
+          <div className="hero-copy">
+            <h1 id="hero-heading" className="hero-h1">
+              <GreetingText
+                text={site.greeting}
+                autoPlayDelay={introReady ? 180 : null}
+                interactive
+              />
+            </h1>
 
-        {site.subtitle ? <p className="hero-subtitle">{site.subtitle}</p> : null}
+            {bioCopy ? <p className="hero-subtitle">{bioCopy}</p> : null}
+          </div>
+        </div>
 
-        <div className="hero-actions">
-          <a
-            ref={ctaRef}
-            href="#work"
-            className="btn-primary"
-            onClick={handleViewWork}
-            onPointerMove={handleMagneticMove}
-            onPointerLeave={handleMagneticLeave}
-          >
-            <span>View My Work</span>
-            <span className="btn-arrow" aria-hidden="true">
-              ↓
-            </span>
-          </a>
+        <div className="hero-meta-row">
+          {companyBadges.length > 0 ? (
+            <Link
+              to="/about#experience"
+              className="company-stack-link"
+              aria-label={`Previously worked with ${companyNames}. View work experience`}
+              title={`Worked with ${companyNames}`}
+            >
+              <span className="company-stack" aria-hidden="true">
+                {companyBadges.map((item) => (
+                  <span key={item.slug} className="company-stack-item">
+                    <img
+                      src={item.logo || item.logoMono}
+                      alt=""
+                      width="32"
+                      height="32"
+                    />
+                  </span>
+                ))}
+              </span>
+            </Link>
+          ) : null}
 
           {site.showAvailability && site.availability ? (
             <p className="availability-status">

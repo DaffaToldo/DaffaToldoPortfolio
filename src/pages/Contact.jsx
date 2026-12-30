@@ -4,14 +4,14 @@ import Reveal from '../components/Reveal';
 import { site } from '../lib/content';
 
 const TOPICS = [
-  'Full-time Product Design',
-  'Full-time QA',
+  'Full-Time Product Design',
+  'Full-Time QA',
   'Brand Identity',
   'Freelance Project',
-  'Something else',
+  'Something Else',
 ];
 
-function formatJakartaTime() {
+function formatSurabayaTime() {
   try {
     return new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Jakarta',
@@ -43,8 +43,46 @@ function copyTextFallback(text) {
   }
 }
 
-export default function Contact({ onOpenResume }) {
-  const [jakartaTime, setJakartaTime] = useState(() => formatJakartaTime());
+function SocialDisc({ label }) {
+  const key = String(label || '').toLowerCase();
+  if (key.includes('linkedin')) {
+    return (
+      <span className="social-badge-disc is-linkedin" aria-hidden="true">
+        in
+      </span>
+    );
+  }
+  if (key.includes('dribbble')) {
+    return (
+      <span className="social-badge-disc is-dribbble" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.25" stroke="currentColor" strokeWidth="1.8" />
+          <path
+            d="M5.6 9.6c4.5 0 8.5-.7 12.1-2.7M7.8 18.8c2.6-3.9 6.2-5.9 12.4-5.4M8.7 3.6c3.2 3.8 5.5 8.6 6.8 16.4"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+        </svg>
+      </span>
+    );
+  }
+  if (key.includes('behance')) {
+    return (
+      <span className="social-badge-disc is-behance" aria-hidden="true">
+        Bē
+      </span>
+    );
+  }
+  return (
+    <span className="social-badge-disc is-linkedin" aria-hidden="true">
+      {String(label || '?').slice(0, 2)}
+    </span>
+  );
+}
+
+export default function Contact() {
+  const [wibTime, setWibTime] = useState(() => formatSurabayaTime());
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [topic, setTopic] = useState(TOPICS[0]);
@@ -56,7 +94,7 @@ export default function Contact({ onOpenResume }) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.title = `Contact · ${site.name}`;
-    const timer = window.setInterval(() => setJakartaTime(formatJakartaTime()), 30000);
+    const timer = window.setInterval(() => setWibTime(formatSurabayaTime()), 30000);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -104,7 +142,6 @@ export default function Contact({ onOpenResume }) {
       mailtoHref,
     });
     setMsgCopied(false);
-    window.location.href = mailtoHref;
   };
 
   const handleCopyMessage = async () => {
@@ -122,82 +159,65 @@ export default function Contact({ onOpenResume }) {
     setMsgCopied(true);
   };
 
-  return (
-    <div className="container page-stack">
-      <Reveal as="section" className="panel" aria-labelledby="contact-page-heading">
-        <div className="hero-inner">
-          <p className="mono-eyebrow">Contact</p>
+  const cityName = (site.location || 'Surabaya').split(',')[0].trim();
 
-          <h1 id="contact-page-heading" className="hero-headline">
+  return (
+    <div className="spine-shell spine-page">
+      <div className="hatch-band" aria-hidden="true" />
+
+      <Reveal as="section" className="panel" aria-labelledby="contact-page-heading">
+        <div className="contact-hero-stack">
+          <p className="section-title">Contact</p>
+
+          <h1 id="contact-page-heading" className="display-title">
             {site.footerHeading}
           </h1>
 
           <p className="hero-subtitle">
             {site.contactIntro ||
-              'Share a few lines about the role, team, or project scope. Submitting the form prepares an email straight to my inbox, or you can reach out directly below.'}
+              'Share a few lines about the role, team, or project scope. Submitting the form prepares an email straight to my inbox, or you can reach out directly via email and LinkedIn.'}
           </p>
 
-          <p className="availability-status" style={{ paddingTop: '0.25rem' }}>
-            <span className="availability-dot" aria-hidden="true" />
-            <span>
-              {site.availability} · {jakartaTime} WIB in Jakarta
-            </span>
-          </p>
-        </div>
+          <div className="social-badges-row">
+            {(site.socials || []).length > 0 ? (
+              <div className="social-badge-list" aria-label="Social profiles">
+                {site.socials.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-badge-link"
+                    aria-label={`${item.label} (opens in new tab)`}
+                    title={item.label}
+                  >
+                    <SocialDisc label={item.label} />
+                  </a>
+                ))}
+              </div>
+            ) : null}
 
-        <div className="contact-channels-grid">
-          <div className="channel-card">
-            <div style={{ display: 'grid', gap: '0.35rem' }}>
-              <p className="channel-label">Direct email</p>
-              <p className="work-summary">
-                Best for full-time roles, project briefs, or design and QA questions.
+            {site.showAvailability && site.availability ? (
+              <p className="availability-status">
+                <span className="availability-dot" aria-hidden="true" />
+                <span>
+                  {site.availability} · {wibTime} WIB in {cityName}
+                </span>
               </p>
-            </div>
-            <CopyEmail email={site.email} />
+            ) : null}
           </div>
 
-          <div className="channel-card">
-            <div style={{ display: 'grid', gap: '0.35rem' }}>
-              <p className="channel-label">Elsewhere &amp; resumes</p>
-              <p className="work-summary">
-                Connect on LinkedIn, inspect design work, or grab my tailored resume PDF.
-              </p>
-            </div>
-            <div className="channel-actions">
-              {(site.socials || []).map((item) => (
-                <a
-                  key={item.label}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-secondary"
-                >
-                  <span>{item.label}</span>
-                  <span className="ext-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              ))}
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={onOpenResume}
-              >
-                Resumes
-              </button>
-            </div>
-          </div>
+          <CopyEmail email={site.email} />
         </div>
       </Reveal>
 
+      <div className="hatch-band" aria-hidden="true" />
+
       <Reveal as="section" className="panel" delay={60} aria-labelledby="compose-heading">
-        <div className="subblock-head" style={{ marginBottom: '1.5rem' }}>
+        <div className="subblock-head" style={{ marginBottom: '1.75rem' }}>
           <h2 id="compose-heading" className="section-title">
-            Send a message
+            Send A Message
           </h2>
-          <p className="subblock-desc">
-            All fields are required. Your default mail app opens pre-filled, with a one-click copy option for webmail.
-          </p>
         </div>
 
         <form className="contact-form" noValidate onSubmit={handleSubmit}>
@@ -274,7 +294,7 @@ export default function Contact({ onOpenResume }) {
 
           <div className="field-group">
             <label htmlFor="contact-message" className="field-label">
-              Message
+              Project or role details
             </label>
             <textarea
               id="contact-message"
@@ -294,8 +314,8 @@ export default function Contact({ onOpenResume }) {
           </div>
 
           <div>
-            <button type="submit" className="btn-primary">
-              Send message
+            <button type="submit" className="btn-primary is-lg">
+              Send Message
             </button>
           </div>
 

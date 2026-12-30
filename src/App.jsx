@@ -12,6 +12,22 @@ import Contact from './pages/Contact';
 import Home from './pages/Home';
 import NotFound from './pages/NotFound';
 import ProjectDetail from './pages/ProjectDetail';
+import Work from './pages/Work';
+
+const THEME_KEY = 'dt_theme_v2';
+
+function readInitialTheme() {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage read restrictions.
+  }
+  return document.documentElement.getAttribute('data-theme') === 'dark'
+    ? 'dark'
+    : 'light';
+}
 
 class RouteErrorBoundary extends Component {
   constructor(props) {
@@ -26,19 +42,22 @@ class RouteErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="container detail-page">
-          <div className="panel state-box" role="alert">
-            <h1 className="detail-title">Could not load this view</h1>
-            <p className="state-desc">
-              Something failed while rendering this page. Reload the browser or return to the homepage.
-            </p>
-            <Link
-              to="/"
-              className="btn-primary"
-              onClick={() => this.setState({ hasError: false })}
-            >
-              Return home
-            </Link>
+        <div className="spine-shell spine-page">
+          <div className="hatch-band" aria-hidden="true" />
+          <div className="panel">
+            <div className="state-box" role="alert">
+              <h1 className="section-title">Could not load this view</h1>
+              <p className="state-desc">
+                Something failed while rendering this page. Reload the browser or return to the homepage.
+              </p>
+              <Link
+                to="/"
+                className="btn-primary"
+                onClick={() => this.setState({ hasError: false })}
+              >
+                Return home
+              </Link>
+            </div>
           </div>
         </div>
       );
@@ -48,9 +67,19 @@ class RouteErrorBoundary extends Component {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(readInitialTheme);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [introReady, setIntroReady] = useState(false);
   const resumeTriggerRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // Ignore storage write restrictions.
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -75,6 +104,9 @@ export default function App() {
     };
   }, []);
 
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
   const handleOpenResume = useCallback(() => setResumeOpen(true), []);
   const handleCloseResume = useCallback(() => setResumeOpen(false), []);
   const handleIntroDone = useCallback(() => setIntroReady(true), []);
@@ -86,7 +118,7 @@ export default function App() {
       </a>
 
       <Preloader
-        greeting={site.preloaderGreeting || "Hi, I'm Daffa."}
+        greeting={site.preloaderGreeting || "Hi, I'm Daffa Toldo"}
         logo={site.logo}
         onDone={handleIntroDone}
       />
@@ -94,7 +126,8 @@ export default function App() {
       <ClickParticles />
 
       <Nav
-        logo={site.logo}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         onOpenResume={handleOpenResume}
         resumeOpen={resumeOpen}
         resumeTriggerRef={resumeTriggerRef}
@@ -104,8 +137,9 @@ export default function App() {
         <RouteErrorBoundary>
           <Routes>
             <Route path="/" element={<Home introReady={introReady} />} />
+            <Route path="/work" element={<Work />} />
             <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact onOpenResume={handleOpenResume} />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="/work/:slug" element={<ProjectDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

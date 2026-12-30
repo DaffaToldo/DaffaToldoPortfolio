@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 function copyWithExecCommand(text) {
   const input = document.createElement('textarea');
@@ -19,7 +20,7 @@ function copyWithExecCommand(text) {
   }
 }
 
-export default function CopyEmail({ email }) {
+export default function CopyEmail({ email, showComposeLink = false }) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef(null);
 
@@ -54,16 +55,36 @@ export default function CopyEmail({ email }) {
 
   return (
     <div className="email-row">
-      <a href={`mailto:${email}`} className="email-address text-link">
+      <a href={`mailto:${email}`} className="email-address">
         {email}
       </a>
+
+      {showComposeLink ? (
+        <Link
+          to="/contact"
+          className="icon-square-btn"
+          aria-label="Open contact form"
+          title="Open contact form"
+        >
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M5.833 14.167L14.167 5.833M14.167 5.833H7.5M14.167 5.833V12.5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Link>
+      ) : null}
+
       <button
         type="button"
         className={`copy-btn${copied ? ' is-copied' : ''}`}
         onClick={handleCopy}
         aria-label={copied ? 'Email address copied' : `Copy email address ${email}`}
       >
-        <span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span>
+        <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
       </button>
     </div>
   );

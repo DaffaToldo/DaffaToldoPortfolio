@@ -11,64 +11,52 @@ export default function Footer({ site }) {
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   };
 
-  const colophonParts = [
-    `© 2026 ${site.name || 'Daffa Toldo'}`,
-    site.footerNote,
-    site.location,
-  ].filter(Boolean);
-
   return (
-    <footer className="container site-footer-wrap" aria-label="Footer">
+    <footer className="spine-shell spine-page" aria-label="Footer">
       {!isContactPage ? (
-        <Reveal as="section" className="panel contact-cta-panel" aria-labelledby="footer-cta-heading">
-          {site.footerEyebrow ? (
-            <p className="mono-eyebrow">{site.footerEyebrow}</p>
-          ) : null}
-
-          <h2 id="footer-cta-heading">
-            <Link to="/contact" className="contact-cta-heading">
-              {site.footerHeading}
-            </Link>
-          </h2>
-
-          <div className="contact-cta-meta">
-            <CopyEmail email={site.email} />
-
-            {site.socials?.length > 0 ? (
-              <ul className="social-inline-list" aria-label="Social links">
-                {site.socials.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-link"
-                    >
-                      <span>{item.label}</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+        <>
+          <div className="hatch-band" aria-hidden="true" />
+          <Reveal
+            as="section"
+            className="panel contact-cta-panel"
+            aria-labelledby="footer-cta-heading"
+          >
+            {site.footerEyebrow ? (
+              <p className="contact-cta-eyebrow">{site.footerEyebrow}</p>
             ) : null}
-          </div>
-        </Reveal>
+
+            <h2 id="footer-cta-heading">
+              <Link to="/contact" className="contact-cta-heading">
+                {site.footerHeading}
+              </Link>
+            </h2>
+
+            <CopyEmail email={site.email} showComposeLink />
+          </Reveal>
+        </>
       ) : null}
 
-      <div className="colophon-bar">
-        <p className="footer-copy">{colophonParts.join(' · ')}</p>
+      <div className="hatch-band" aria-hidden="true" />
+
+      <div className="panel colophon-bar">
+        <div className="footer-copy">
+          <p>© 2026 {site.name || 'Daffa Toldo'} ·</p>
+          {site.footerNote ? <p>{site.footerNote} ·</p> : null}
+          {site.location ? <p>{site.location}</p> : null}
+        </div>
+
         <button
           type="button"
-          className="back-top-btn"
+          className="icon-square-btn"
           aria-label="Back to top"
           title="Back to top"
           onClick={handleBackToTop}
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path
-              d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5"
+              d="M4.167 12.5L10 6.667L15.833 12.5"
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1.6"
               strokeLinecap="round"
               strokeLinejoin="round"
             />

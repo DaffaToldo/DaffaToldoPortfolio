@@ -87,7 +87,7 @@ export default function Lightbox({ items = [], index, onClose, onChangeIndex }) 
           <button
             ref={closeBtnRef}
             type="button"
-            className="modal-close"
+            className="icon-square-btn"
             aria-label="Close image preview"
             onClick={onClose}
           >
@@ -102,51 +102,51 @@ export default function Lightbox({ items = [], index, onClose, onChangeIndex }) 
           </button>
         </div>
 
-        <div className="lightbox-stage">
-          <img
-            src={current.image}
-            alt={current.title || current.caption || 'Design preview'}
-            width="1400"
-            height="1050"
-          />
-        </div>
+        <div className="carousel-stage-wrap">
+          <div className="carousel-stage is-contain">
+            <img
+              src={current.image}
+              alt={current.title || current.caption || 'Design preview'}
+              width="1400"
+              height="1050"
+            />
+          </div>
 
-        <div className="lightbox-bar">
           {items.length > 1 ? (
-            <div className="refs-controls">
+            <>
               <button
                 type="button"
-                className="icon-circle-btn"
+                className="carousel-nav-btn is-prev"
                 aria-label="Previous image"
                 onClick={() => onChangeIndex((index - 1 + items.length) % items.length)}
               >
-                <span aria-hidden="true">←</span>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M12.5 15.833L6.667 10L12.5 4.167"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </button>
               <button
                 type="button"
-                className="icon-circle-btn"
+                className="carousel-nav-btn is-next"
                 aria-label="Next image"
                 onClick={() => onChangeIndex((index + 1) % items.length)}
               >
-                <span aria-hidden="true">→</span>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M7.5 4.167L13.333 10L7.5 15.833"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </button>
-            </div>
-          ) : (
-            <span />
-          )}
-
-          {current.link ? (
-            <a
-              href={current.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              <span>View on Dribbble</span>
-              <span className="ext-arrow" aria-hidden="true">
-                ↗
-              </span>
-            </a>
+            </>
           ) : null}
         </div>
       </div>

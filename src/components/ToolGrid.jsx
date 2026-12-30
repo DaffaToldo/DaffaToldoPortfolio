@@ -1,37 +1,44 @@
 export default function ToolGrid({ groups = [] }) {
-  if (!groups.length) return null;
+  const seen = new Set();
+  const flatTools = [];
+  for (const group of groups) {
+    for (const tool of group?.tools || []) {
+      if (tool?.name && !seen.has(tool.name)) {
+        seen.add(tool.name);
+        flatTools.push(tool);
+      }
+    }
+  }
+
+  if (!flatTools.length) return null;
 
   return (
     <div>
       <div className="subblock-head">
         <h2 className="subblock-title">Tools</h2>
       </div>
-      <div className="tool-groups">
-        {groups.map((group) => (
-          <div key={group.name} className="skill-group">
-            {group.name ? (
-              <p className="skill-group-label">{group.name}</p>
-            ) : null}
-            <ul className="tools-grid">
-              {(group.tools || []).map((tool) => (
-                <li key={tool.name} className="tool-tile">
-                  <img
-                    src={tool.icon}
-                    alt=""
-                    width="24"
-                    height="24"
-                    loading="lazy"
-                    decoding="async"
-                    className="tool-icon"
-                    aria-hidden="true"
-                  />
-                  <span className="tool-caption">{tool.name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+      <ul className="tools-wrap">
+        {flatTools.map((tool) => {
+          const isMono = /github|notion|cypress/i.test(tool.icon || '');
+          return (
+            <li key={tool.name} className="tool-tile" title={tool.name}>
+              <img
+                src={tool.icon}
+                alt={tool.name}
+                width="22"
+                height="22"
+                loading="lazy"
+                decoding="async"
+                className="tool-icon"
+                data-mono={isMono ? 'true' : undefined}
+              />
+              <span className="tool-tooltip" aria-hidden="true">
+                {tool.name}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

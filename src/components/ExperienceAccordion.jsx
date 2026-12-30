@@ -19,13 +19,13 @@ export function LogoBadge({ logo, logoMono, label }) {
 
   return (
     <span className="logo-2state" aria-hidden="true">
-      <img src={restSrc} alt="" width="44" height="44" loading="lazy" />
+      <img src={restSrc} alt="" width="48" height="48" loading="lazy" />
       {activeSrc !== restSrc ? (
         <img
           src={activeSrc}
           alt=""
-          width="44"
-          height="44"
+          width="48"
+          height="48"
           loading="lazy"
           className="logo-img-on"
         />
@@ -35,9 +35,7 @@ export function LogoBadge({ logo, logoMono, label }) {
 }
 
 export default function ExperienceAccordion({ experiences = [] }) {
-  const [openSlug, setOpenSlug] = useState(
-    () => experiences.find((e) => e.slug === 'muatmuat')?.slug || experiences[0]?.slug || null,
-  );
+  const [openSlug, setOpenSlug] = useState(null);
 
   if (!experiences.length) {
     return (
@@ -49,19 +47,16 @@ export default function ExperienceAccordion({ experiences = [] }) {
   }
 
   return (
-    <div>
+    <div id="experience">
       <div className="subblock-head">
-        <h2 className="subblock-title">Work experience</h2>
-        <p className="subblock-desc">
-          Product design, visual identity, and quality control across logistics and client teams.
-        </p>
+        <h2 className="subblock-title">Work Experience</h2>
       </div>
 
       <ul className="exp-list">
         {experiences.map((item) => {
           const isOpen = openSlug === item.slug;
           const panelId = `exp-panel-${item.slug}`;
-          const dateRange = [item.start, item.end].filter(Boolean).join(' – ');
+          const dateRange = [item.start, item.end].filter(Boolean).join(' - ');
 
           return (
             <li key={item.slug} className={`exp-item${isOpen ? ' is-open' : ''}`}>
@@ -87,15 +82,17 @@ export default function ExperienceAccordion({ experiences = [] }) {
 
                 <span className="exp-right">
                   {dateRange ? <span className="exp-dates">{dateRange}</span> : null}
-                  <span className="exp-icon" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 12 12" fill="none">
-                      <path
-                        d="M6 2V10M2 6H10"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
+                  <span className="exp-plus-box" aria-hidden="true">
+                    <span className="exp-plus-glyph">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path
+                          d="M7 2.25V11.75M2.25 7H11.75"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
                   </span>
                 </span>
               </button>

@@ -1,8 +1,12 @@
-:root {
-  --c-page: #ffffff;
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --c-page: #f6f8fb;
   --c-panel: #ffffff;
+  --c-nav-bg: rgba(255, 255, 255, 0.94);
   --c-soft: #f7f8fa;
-  --c-soft-hover: #f0f2f6;
+  --c-soft-hover: #eef1f6;
   --c-cream-top: #f7f8fa;
   --c-cream-bot: #eef0f4;
 
@@ -12,6 +16,7 @@
 
   --c-line: #eff0f3;
   --c-edge: #dfe1e5;
+  --c-hatch: rgba(197, 202, 212, 0.55);
   --c-control-border: #737b8c;
 
   --c-btn-top: #1e2939;
@@ -20,11 +25,16 @@
   --c-btn-hover-bot: #172135;
   --c-btn-ink: #ffffff;
 
-  --c-accent: #22804f;
+  --c-accent: #1d7a49;
+  --c-accent-dot: #029855;
   --c-accent-bg: #e8f5ee;
-  --c-accent-ink: #1b6b40;
+  --c-accent-ink: #16653b;
   --c-danger: #b42318;
   --c-danger-bg: #fef3f2;
+
+  --c-spill-1: #e6e9ef;
+  --c-spill-2: #f1f3f7;
+  --c-spill-3: #ffffff;
 
   --m-cobalt: #1677ff;
   --m-amber: #e6a800;
@@ -35,31 +45,75 @@
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
 
-  --fs-hero: clamp(1.95rem, 4.4vw, 2.75rem);
-  --fs-detail-title: clamp(1.7rem, 3.6vw, 2.35rem);
-  --fs-h2: clamp(1.2rem, 2.2vw, 1.375rem);
-  --fs-h3: clamp(1.06rem, 1.8vw, 1.2rem);
-  --fs-subblock: 1.03rem;
-  --fs-body: 0.96875rem;
+  --fs-display: clamp(2rem, 4.6vw, 3rem);
+  --fs-h2: 1.25rem;
+  --fs-h3: clamp(1.1rem, 2vw, 1.25rem);
+  --fs-subblock: 1.25rem;
+  --fs-body: 1rem;
   --fs-small: 0.875rem;
   --fs-caption: 0.78125rem;
 
-  --r-tag: 6px;
+  --r-tag: 8px;
   --r-tile: 10px;
-  --r-btn: 12px;
-  --r-media: 12px;
-  --r-card: 14px;
-  --r-modal: 20px;
-  --r-panel: 20px;
+  --r-btn: 10px;
+  --r-btn-lg: 12px;
+  --r-media: 16px;
+  --r-card: 12px;
+  --r-modal: 16px;
   --r-pill: 9999px;
 
-  --container-max: 50.5rem;
+  --spine-max: 47.5rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   --shadow-float:
-    0 1px 2px rgba(3, 7, 18, 0.04),
-    0 10px 26px -12px rgba(3, 7, 18, 0.08);
+    0 1px 2px rgba(3, 7, 18, 0.05),
+    0 10px 26px -12px rgba(3, 7, 18, 0.09);
   --shadow-modal:
-    0 6px 16px rgba(3, 7, 18, 0.08),
-    0 28px 64px -16px rgba(3, 7, 18, 0.24);
+    0 6px 16px rgba(3, 7, 18, 0.12),
+    0 28px 64px -16px rgba(3, 7, 18, 0.28);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --c-page: #080c14;
+  --c-panel: #0f1522;
+  --c-nav-bg: rgba(15, 21, 34, 0.94);
+  --c-soft: #161f30;
+  --c-soft-hover: #1e2a40;
+  --c-cream-top: #161f30;
+  --c-cream-bot: #111827;
+
+  --c-ink: #f3f5f8;
+  --c-sub: #b8c2d2;
+  --c-muted: #96a3b8;
+
+  --c-line: #1d273b;
+  --c-edge: #25324a;
+  --c-hatch: rgba(58, 74, 104, 0.55);
+  --c-control-border: #64738c;
+
+  --c-btn-top: #f8fafc;
+  --c-btn-bot: #e2e8f0;
+  --c-btn-hover-top: #ffffff;
+  --c-btn-hover-bot: #cbd5e1;
+  --c-btn-ink: #0b0f19;
+
+  --c-accent: #34d399;
+  --c-accent-dot: #10b981;
+  --c-accent-bg: #0d2e22;
+  --c-accent-ink: #6ee7b7;
+  --c-danger: #fda29b;
+  --c-danger-bg: #2d1518;
+
+  --c-spill-1: #161f30;
+  --c-spill-2: #111827;
+  --c-spill-3: #0f1522;
+
+  --shadow-float:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 12px 28px -12px rgba(0, 0, 0, 0.55);
+  --shadow-modal:
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    0 32px 72px -16px rgba(0, 0, 0, 0.72);
 }

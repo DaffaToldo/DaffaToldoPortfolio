@@ -173,9 +173,9 @@ export default function Preloader({
       aria-label="Loading introduction"
     >
       <svg className="preloader-spill" aria-hidden="true">
-        <path ref={(el) => { pathRefs.current[0] = el; }} fill="#E6E9EF" />
-        <path ref={(el) => { pathRefs.current[1] = el; }} fill="#F1F3F7" />
-        <path ref={(el) => { pathRefs.current[2] = el; }} fill="#FFFFFF" />
+        <path ref={(el) => { pathRefs.current[0] = el; }} fill="var(--c-spill-1)" />
+        <path ref={(el) => { pathRefs.current[1] = el; }} fill="var(--c-spill-2)" />
+        <path ref={(el) => { pathRefs.current[2] = el; }} fill="var(--c-spill-3)" />
       </svg>
 
       <div className="preloader-center">
@@ -215,7 +215,6 @@ export default function Preloader({
           text={greeting}
           autoPlayDelay={660}
           interactive={false}
-          settleColor="#030712"
           className="preloader-title"
         />
       </div>

@@ -1,43 +1,25 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { WORK_CATEGORIES } from '../lib/content';
+import { useRef } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { groupProjectsByYear, WORK_CATEGORIES } from '../lib/content';
 import ExplorationGrid from './ExplorationGrid';
 import ProjectCard from './ProjectCard';
 import Reveal from './Reveal';
 
 const VALID_TABS = new Set(WORK_CATEGORIES.map((c) => c.id));
 
-export default function WorkSection({ projects = [], explorations = [], socials = [] }) {
+export default function WorkSection({
+  projects = [],
+  explorations = [],
+  socials = [],
+  showSeeAll = true,
+  limitExplorations = null,
+  isPageHeading = false,
+}) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const listRef = useRef(null);
   const tabRefs = useRef([]);
-  const [pillStyle, setPillStyle] = useState(null);
 
   const rawTab = searchParams.get('tab');
   const activeTab = VALID_TABS.has(rawTab) ? rawTab : 'product';
-
-  const measurePill = useCallback(() => {
-    const idx = WORK_CATEGORIES.findIndex((c) => c.id === activeTab);
-    const btn = tabRefs.current[idx];
-    if (!btn) return;
-    setPillStyle({
-      width: `${btn.offsetWidth}px`,
-      height: `${btn.offsetHeight}px`,
-      transform: `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`,
-    });
-  }, [activeTab]);
-
-  useLayoutEffect(() => {
-    measurePill();
-  }, [measurePill]);
-
-  useEffect(() => {
-    const node = listRef.current;
-    if (!node || typeof ResizeObserver === 'undefined') return undefined;
-    const ro = new ResizeObserver(() => measurePill());
-    ro.observe(node);
-    return () => ro.disconnect();
-  }, [measurePill]);
 
   const selectTab = (tabId) => {
     const next = new URLSearchParams(searchParams);
@@ -66,24 +48,27 @@ export default function WorkSection({ projects = [], explorations = [], socials 
   };
 
   const filtered = projects.filter((p) => p.category === activeTab);
+  const yearGroups = groupProjectsByYear(filtered);
   const dribbble = socials.find((s) => /dribbble/i.test(s.label))?.url;
+  const HeadingTag = isPageHeading ? 'h1' : 'h2';
+  const seeAllHref = activeTab === 'product' ? '/work' : `/work?tab=${activeTab}`;
 
   return (
     <Reveal as="section" id="work" className="panel" aria-labelledby="work-heading">
-      <div className="section-head">
-        <h2 id="work-heading" className="section-title">
-          Selected work
-        </h2>
+      <div className="works-header-stack">
+        <div className="section-head">
+          <HeadingTag id="work-heading" className="section-title">
+            My Works
+          </HeadingTag>
 
-        <div
-          ref={listRef}
-          className="tablist"
-          role="tablist"
-          aria-label="Work categories"
-        >
-          {pillStyle ? (
-            <span className="tab-pill-indicator" style={pillStyle} aria-hidden="true" />
+          {showSeeAll ? (
+            <Link to={seeAllHref} className="btn-secondary">
+              See all
+            </Link>
           ) : null}
+        </div>
+
+        <div className="pill-tablist" role="tablist" aria-label="Work categories">
           {WORK_CATEGORIES.map((cat, idx) => {
             const selected = activeTab === cat.id;
             return (
@@ -98,7 +83,7 @@ export default function WorkSection({ projects = [], explorations = [], socials 
                 aria-selected={selected}
                 aria-controls={`panel-${cat.id}`}
                 tabIndex={selected ? 0 : -1}
-                className="tab-btn"
+                className="pill-tab"
                 onClick={() => selectTab(cat.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
               >
@@ -114,11 +99,17 @@ export default function WorkSection({ projects = [], explorations = [], socials 
         role="tabpanel"
         aria-labelledby={`tab-${activeTab}`}
       >
-        {filtered.length === 0 ? (
+        {activeTab === 'exploration' ? (
+          <ExplorationGrid
+            explorations={explorations}
+            dribbbleUrl={dribbble}
+            limit={limitExplorations}
+          />
+        ) : yearGroups.length === 0 ? (
           <div className="state-box">
             <p className="state-title">No projects in this tab yet</p>
             <p className="state-desc">
-              Add a project under this category in /admin, or switch back to Product work.
+              Add a project under this category in /admin, or switch back to Product Design.
             </p>
             {activeTab !== 'product' ? (
               <button
@@ -126,26 +117,31 @@ export default function WorkSection({ projects = [], explorations = [], socials 
                 className="btn-secondary"
                 onClick={() => selectTab('product')}
               >
-                Show Product work
+                Show Product Design
               </button>
             ) : null}
           </div>
         ) : (
-          <div className="work-list">
-            {filtered.map((project, idx) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                priority={activeTab === 'product' && idx === 0}
-                delay={idx * 55}
-              />
+          <div className="timeline-groups">
+            {yearGroups.map((group, groupIdx) => (
+              <div key={group.year} className="timeline-row">
+                <p className="timeline-year">{group.year}</p>
+                <div className="timeline-projects">
+                  {group.items.map((project, itemIdx) => (
+                    <ProjectCard
+                      key={project.slug}
+                      project={project}
+                      priority={
+                        isPageHeading && groupIdx === 0 && itemIdx === 0
+                      }
+                      delay={Math.min((groupIdx + itemIdx) * 45, 180)}
+                    />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         )}
-
-        {activeTab === 'product' ? (
-          <ExplorationGrid explorations={explorations} dribbbleUrl={dribbble} />
-        ) : null}
       </div>
     </Reveal>
   );
