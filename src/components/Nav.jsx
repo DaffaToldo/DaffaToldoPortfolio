@@ -8,31 +8,43 @@ const NAV_ITEMS = [
   { label: 'Contact', to: '/contact' },
 ];
 
-function SunIcon() {
+function ThemeMorphIcon({ theme }) {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle cx="12" cy="12" r="5" fill="currentColor" />
-      <path
-        d="M12 2.75V4.75M12 19.25V21.25M4.75 12H2.75M21.25 12H19.25M5.46 5.46L6.88 6.88M17.12 17.12L18.54 18.54M18.54 5.46L17.12 6.88M6.88 17.12L5.46 18.54"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+    <span className="theme-icon-stage" data-state={theme} aria-hidden="true">
+      <svg
+        className="theme-glyph is-sun"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <circle className="sun-core" cx="12" cy="12" r="4.6" fill="currentColor" />
+        <g className="sun-rays">
+          <path
+            d="M12 2.75V4.85M12 19.15V21.25M4.85 12H2.75M21.25 12H19.15M5.55 5.55L7.02 7.02M16.98 16.98L18.45 18.45M18.45 5.55L16.98 7.02M7.02 16.98L5.55 18.45"
+            stroke="currentColor"
+            strokeWidth="1.95"
+            strokeLinecap="round"
+          />
+        </g>
+      </svg>
 
-function MoonIcon() {
-  return (
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M20.5 14.35A8.5 8.5 0 0 1 9.65 3.5a8.5 8.5 0 1 0 10.85 10.85Z"
-        stroke="currentColor"
-        strokeWidth="1.85"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      <svg
+        className="theme-glyph is-moon"
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <path
+          d="M20.5 14.35A8.5 8.5 0 0 1 9.65 3.5a8.5 8.5 0 1 0 10.85 10.85Z"
+          stroke="currentColor"
+          strokeWidth="1.85"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
   );
 }
 
@@ -166,14 +178,14 @@ export default function Nav({
           <div className="nav-actions">
             <button
               type="button"
-              className="icon-square-btn"
+              className="icon-square-btn theme-toggle-btn"
               aria-label={
                 theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
               }
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               onClick={onToggleTheme}
             >
-              {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+              <ThemeMorphIcon theme={theme} />
             </button>
 
             <button

@@ -7,29 +7,18 @@ function initialsOf(name = '') {
 }
 
 export function LogoBadge({ logo, logoMono, label }) {
-  if (!logo && !logoMono) {
+  const activeSrc = logo || logoMono;
+  if (!activeSrc) {
     return (
       <span className="logo-2state" aria-hidden="true">
         {initialsOf(label)}
       </span>
     );
   }
-  const restSrc = logoMono || logo;
-  const activeSrc = logo || logoMono;
 
   return (
     <span className="logo-2state" aria-hidden="true">
-      <img src={restSrc} alt="" width="48" height="48" loading="lazy" />
-      {activeSrc !== restSrc ? (
-        <img
-          src={activeSrc}
-          alt=""
-          width="48"
-          height="48"
-          loading="lazy"
-          className="logo-img-on"
-        />
-      ) : null}
+      <img src={activeSrc} alt="" width="48" height="48" loading="lazy" />
     </span>
   );
 }

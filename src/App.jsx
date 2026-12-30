@@ -71,6 +71,7 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [introReady, setIntroReady] = useState(false);
   const resumeTriggerRef = useRef(null);
+  const themeTimerRef = useRef(0);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -80,6 +81,12 @@ export default function App() {
       // Ignore storage write restrictions.
     }
   }, [theme]);
+
+  useEffect(() => {
+    return () => {
+      if (themeTimerRef.current) window.clearTimeout(themeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -105,8 +112,18 @@ export default function App() {
   }, []);
 
   const handleToggleTheme = useCallback(() => {
+    const root = document.documentElement;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) {
+      root.classList.add('is-theme-transitioning');
+      if (themeTimerRef.current) window.clearTimeout(themeTimerRef.current);
+      themeTimerRef.current = window.setTimeout(() => {
+        root.classList.remove('is-theme-transitioning');
+      }, 480);
+    }
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
+
   const handleOpenResume = useCallback(() => setResumeOpen(true), []);
   const handleCloseResume = useCallback(() => setResumeOpen(false), []);
   const handleIntroDone = useCallback(() => setIntroReady(true), []);

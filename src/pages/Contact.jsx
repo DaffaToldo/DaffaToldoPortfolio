@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import CopyEmail from '../components/CopyEmail';
 import Reveal from '../components/Reveal';
 import { site } from '../lib/content';
 
@@ -21,25 +20,6 @@ function formatSurabayaTime() {
     }).format(new Date());
   } catch {
     return 'UTC+7';
-  }
-}
-
-function copyTextFallback(text) {
-  const input = document.createElement('textarea');
-  input.value = text;
-  input.setAttribute('readonly', '');
-  input.style.position = 'fixed';
-  input.style.top = '-9999px';
-  input.style.opacity = '0';
-  document.body.appendChild(input);
-  input.focus();
-  input.select();
-  try {
-    return document.execCommand('copy');
-  } catch {
-    return false;
-  } finally {
-    document.body.removeChild(input);
   }
 }
 
@@ -87,9 +67,11 @@ export default function Contact() {
   const [senderEmail, setSenderEmail] = useState('');
   const [topic, setTopic] = useState(TOPICS[0]);
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState({});
-  const [preparedMail, setPreparedMail] = useState(null);
-  const [msgCopied, setMsgCopied] = useState(false);
+  const [submitState, setSubmitState] = useState('idle');
+  const [replyTarget, setReplyTarget] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -114,49 +96,67 @@ export default function Contact() {
     return next;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (submitState === 'sending') return;
+
     const foundErrors = validate();
     setErrors(foundErrors);
     if (Object.keys(foundErrors).length > 0) {
-      setPreparedMail(null);
       return;
     }
 
-    const subject = `[${topic}] Inquiry from ${name.trim()}`;
-    const bodyLines = [
-      `Hi Daffa,`,
-      '',
-      message.trim(),
-      '',
-      `Name: ${name.trim()}`,
-      `Reply-to: ${senderEmail.trim()}`,
-      `Topic: ${topic}`,
-    ];
-    const bodyText = bodyLines.join('\n');
-    const mailtoHref = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-
-    setPreparedMail({
-      subject,
-      bodyText: `To: ${site.email}\nSubject: ${subject}\n\n${bodyText}`,
-      mailtoHref,
-    });
-    setMsgCopied(false);
-  };
-
-  const handleCopyMessage = async () => {
-    if (!preparedMail) return;
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(preparedMail.bodyText);
-        setMsgCopied(true);
-        return;
-      }
-    } catch {
-      // Fall back to execCommand when Clipboard API permission is unavailable.
+    if (honeypot) {
+      setSubmitState('sent');
+      return;
     }
-    copyTextFallback(preparedMail.bodyText);
-    setMsgCopied(true);
+
+    setSubmitState('sending');
+    setErrorMessage('');
+
+    try {
+      const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(site.email)}`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: senderEmail.trim(),
+          topic,
+          message: message.trim(),
+          _subject: `[${topic}] Inquiry from ${name.trim()}`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const isOk =
+        response.ok &&
+        data?.success !== 'false' &&
+        data?.success !== false;
+
+      if (!isOk) {
+        throw new Error(
+          data?.message || 'Could not deliver your message right now.',
+        );
+      }
+
+      setReplyTarget(senderEmail.trim());
+      setName('');
+      setSenderEmail('');
+      setMessage('');
+      setSubmitState('sent');
+    } catch (err) {
+      setSubmitState('error');
+      setErrorMessage(
+        err?.message ||
+          'Could not send the message automatically. Please try again or email me directly.',
+      );
+    }
   };
 
   const cityName = (site.location || 'Surabaya').split(',')[0].trim();
@@ -175,7 +175,7 @@ export default function Contact() {
 
           <p className="hero-subtitle">
             {site.contactIntro ||
-              'Share a few lines about the role, team, or project scope. Submitting the form prepares an email straight to my inbox, or you can reach out directly via email and LinkedIn.'}
+              'Share a few lines about the role, team, or project scope. Submitting the form sends your message straight to my inbox, or you can reach out on LinkedIn.'}
           </p>
 
           <div className="social-badges-row">
@@ -206,8 +206,6 @@ export default function Contact() {
               </p>
             ) : null}
           </div>
-
-          <CopyEmail email={site.email} />
         </div>
       </Reveal>
 
@@ -221,6 +219,17 @@ export default function Contact() {
         </div>
 
         <form className="contact-form" noValidate onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="_honey"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            className="sr-only"
+            aria-hidden="true"
+          />
+
           <div className="form-row-2col">
             <div className="field-group">
               <label htmlFor="contact-name" className="field-label">
@@ -236,7 +245,10 @@ export default function Contact() {
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'err-contact-name' : undefined}
                 className="field-input"
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (submitState === 'sent') setSubmitState('idle');
+                }}
               />
               {errors.name ? (
                 <p id="err-contact-name" className="field-error" role="alert">
@@ -259,7 +271,10 @@ export default function Contact() {
                 aria-invalid={Boolean(errors.senderEmail)}
                 aria-describedby={errors.senderEmail ? 'err-contact-email' : undefined}
                 className="field-input"
-                onChange={(e) => setSenderEmail(e.target.value)}
+                onChange={(e) => {
+                  setSenderEmail(e.target.value);
+                  if (submitState === 'sent') setSubmitState('idle');
+                }}
               />
               {errors.senderEmail ? (
                 <p id="err-contact-email" className="field-error" role="alert">
@@ -304,7 +319,10 @@ export default function Contact() {
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'err-contact-message' : undefined}
               className="field-textarea"
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (submitState === 'sent') setSubmitState('idle');
+              }}
             />
             {errors.message ? (
               <p id="err-contact-message" className="field-error" role="alert">
@@ -313,32 +331,44 @@ export default function Contact() {
             ) : null}
           </div>
 
-          <div>
-            <button type="submit" className="btn-primary is-lg">
-              Send Message
+          <div className="contact-submit-row">
+            <button
+              type="submit"
+              className="btn-primary is-lg"
+              disabled={submitState === 'sending'}
+              aria-busy={submitState === 'sending'}
+            >
+              {submitState === 'sending' ? (
+                <>
+                  <span className="btn-spinner" aria-hidden="true" />
+                  <span>Sending...</span>
+                </>
+              ) : (
+                'Send Message'
+              )}
             </button>
           </div>
 
-          {preparedMail ? (
+          {submitState === 'sent' ? (
             <div className="form-success-box" role="status" aria-live="polite">
-              <p style={{ fontWeight: 550 }}>
-                Email draft prepared for {site.email}.
+              <p style={{ fontWeight: 550 }}>Message sent to Daffa.</p>
+              <p style={{ fontSize: 'var(--fs-small)' }}>
+                Thanks for reaching out. I will get back to you
+                {replyTarget ? ` at ${replyTarget}` : ''} soon.
               </p>
+            </div>
+          ) : null}
+
+          {submitState === 'error' ? (
+            <div className="form-error-box" role="alert">
+              <p style={{ fontWeight: 550 }}>Message could not be sent</p>
+              <p style={{ fontSize: 'var(--fs-small)' }}>{errorMessage}</p>
               <p style={{ fontSize: 'var(--fs-caption)' }}>
-                If your browser uses webmail instead of a desktop mail app, copy the formatted message below or open your mail client directly.
-              </p>
-              <div className="channel-actions">
-                <a href={preparedMail.mailtoHref} className="btn-primary">
-                  Open mail app
+                Direct email:{' '}
+                <a href={`mailto:${site.email}`} className="email-address" style={{ minHeight: 'auto', fontSize: 'inherit' }}>
+                  {site.email}
                 </a>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={handleCopyMessage}
-                >
-                  {msgCopied ? 'Message copied' : 'Copy formatted message'}
-                </button>
-              </div>
+              </p>
             </div>
           ) : null}
         </form>

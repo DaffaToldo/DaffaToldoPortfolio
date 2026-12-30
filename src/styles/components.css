@@ -270,6 +270,102 @@
   opacity: 0.4;
 }
 
+/* Animated Sun / Moon Morph Icon & Smooth Theme Surface Crossfade */
+.theme-toggle-btn {
+  overflow: hidden;
+}
+
+.theme-icon-stage {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-grid;
+  place-items: center;
+}
+
+.theme-glyph {
+  grid-area: 1 / 1;
+  transform-origin: center;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1.18, 0.36, 1),
+    opacity 0.32s ease;
+}
+
+.theme-icon-stage[data-state='light'] .theme-glyph.is-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-icon-stage[data-state='light'] .theme-glyph.is-sun {
+  opacity: 0;
+  transform: rotate(-105deg) scale(0.38);
+}
+
+.theme-icon-stage[data-state='dark'] .theme-glyph.is-moon {
+  opacity: 0;
+  transform: rotate(105deg) scale(0.38);
+}
+
+.theme-icon-stage[data-state='dark'] .theme-glyph.is-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-glyph.is-sun .sun-rays {
+  transform-origin: 12px 12px;
+  transition: transform 0.56s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.theme-icon-stage[data-state='light'] .theme-glyph.is-sun .sun-rays {
+  transform: scale(0.55);
+}
+
+.theme-icon-stage[data-state='dark'] .theme-glyph.is-sun .sun-rays {
+  transform: scale(1);
+}
+
+.theme-toggle-btn:hover .theme-icon-stage[data-state='light'] .theme-glyph.is-moon {
+  transform: rotate(-14deg) scale(1.05);
+}
+
+.theme-toggle-btn:hover .theme-icon-stage[data-state='dark'] .theme-glyph.is-sun {
+  transform: rotate(22deg) scale(1.05);
+}
+
+html.is-theme-transitioning,
+html.is-theme-transitioning body,
+html.is-theme-transitioning .nav-bar,
+html.is-theme-transitioning .nav-mobile-sheet,
+html.is-theme-transitioning .nav-mobile-trigger,
+html.is-theme-transitioning .panel,
+html.is-theme-transitioning .hatch-band,
+html.is-theme-transitioning .ref-card,
+html.is-theme-transitioning .resume-card,
+html.is-theme-transitioning .detail-meta-box,
+html.is-theme-transitioning .work-cover,
+html.is-theme-transitioning .shot-frame,
+html.is-theme-transitioning .about-media-tile,
+html.is-theme-transitioning .pill-tab,
+html.is-theme-transitioning .topic-pill,
+html.is-theme-transitioning .btn-primary,
+html.is-theme-transitioning .btn-resume,
+html.is-theme-transitioning .btn-secondary,
+html.is-theme-transitioning .icon-square-btn,
+html.is-theme-transitioning .exp-plus-box,
+html.is-theme-transitioning .skill-tag,
+html.is-theme-transitioning .tool-tile,
+html.is-theme-transitioning .field-input,
+html.is-theme-transitioning .field-textarea,
+html.is-theme-transitioning .modal-card,
+html.is-theme-transitioning .lightbox-card {
+  transition:
+    background-color 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.44s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
 /* Framed Editorial Spine Panels & 32px Diagonal Hatch Bands */
 .spine-page {
   display: grid;
@@ -962,13 +1058,20 @@
 .about-bento-row-top {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.875rem;
+}
+
+.about-bento-row-top.count-3 > :nth-child(3) {
+  grid-column: 1 / -1;
 }
 
 @media (min-width: 38rem) {
   .about-bento-row-top.count-3 {
     grid-template-columns: 217fr 157fr 258fr;
     gap: 1.25rem;
+  }
+  .about-bento-row-top.count-3 > :nth-child(3) {
+    grid-column: auto;
   }
   .about-bento-row-top.count-2 {
     grid-template-columns: 1fr 1fr;
@@ -982,7 +1085,7 @@
 .about-bento-row-bot {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  gap: 0.875rem;
 }
 
 @media (min-width: 38rem) {
@@ -994,11 +1097,17 @@
 
 .about-media-tile {
   position: relative;
-  height: 13.8rem;
+  height: 11.75rem;
   border-radius: var(--r-tag);
   overflow: hidden;
   background: var(--c-soft);
   border: 1px solid var(--c-edge);
+}
+
+@media (min-width: 38rem) {
+  .about-media-tile {
+    height: 13.8125rem;
+  }
 }
 
 .about-media-tile img,
@@ -1677,7 +1786,33 @@
   background: var(--c-accent-bg);
   color: var(--c-accent-ink);
   display: grid;
-  gap: 0.75rem;
+  gap: 0.4rem;
+}
+
+.form-error-box {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--r-card);
+  border: 1px solid var(--c-danger);
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.btn-spinner {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  display: inline-block;
+  animation: btn-spin 0.65s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .channel-actions {

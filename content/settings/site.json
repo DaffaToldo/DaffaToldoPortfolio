@@ -40,12 +40,33 @@
     }
   ],
   "aboutPhoto": "/uploads/profile/daffa-halftone.webp",
-  "aboutMedia": [],
+  "aboutMedia": [
+    {
+      "file": "/uploads/profile/daffa-halftone.webp",
+      "caption": "Portrait of Daffa Toldo"
+    },
+    {
+      "file": "/uploads/splitter/in-hand.webp",
+      "caption": "Splitter mobile interface in hand"
+    },
+    {
+      "file": "/uploads/muatmuat/cover.webp",
+      "caption": "Muatmuat B2B digital logistics platform"
+    },
+    {
+      "file": "/uploads/numu/billboard.webp",
+      "caption": "NUMU brand identity billboard"
+    },
+    {
+      "file": "/uploads/kin/cover.webp",
+      "caption": "KIN guitar marketplace mobile app"
+    }
+  ],
   "aboutStory": "I started in 2019 as a graphic design intern at GIT Solution, making visual assets for whatever the business needed.\n\nFrom there I moved into interfaces: building WordPress sites at CMLabs, then designing a learning management system for a boarding school at Danaprospera. In 2022 I joined muatmuat, where I spent almost four years as a UI/UX designer on a B2B logistics ecosystem with 500K+ downloads, building the design system, running usability tests, and turning dense operational workflows into screens people can follow. On the side, I design UI explorations and brand identities with Sogee.\n\nAlong the way I started testing what I designed. A stint as QC support at muatmuat, followed by the Sanbercode QA bootcamp, got me writing test cases, Cypress automation, and Postman API tests. Right now I am growing that QA side and using AI tools to speed up exploration without lowering the bar.",
   "footerEyebrow": "Looking for a designer or QA?",
   "footerHeading": "Let's talk about a role or a project.",
   "footerNote": "Designed at midnight, fixed at 3AM, shipped anyway",
-  "contactIntro": "Share a few lines about the role, team, or project scope. Submitting the form prepares an email straight to my inbox, or you can reach out directly via email and LinkedIn.",
+  "contactIntro": "Share a few lines about the role, team, or project scope. Submitting the form sends your message straight to my inbox, or you can reach out directly via email and LinkedIn.",
   "seoTitle": "Daffa Toldo · Product Designer, Brand Identity & QA",
   "seoDescription": "Portfolio of Muhammad Daffa Toldo Dharmawan, a Surabaya-based product designer and brand identity designer who also does QA."
 }
